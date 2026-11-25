@@ -178,17 +178,33 @@ fn info(message: std::fmt::Arguments<'_>) {
     eprintln!("info: {message}");
 }
 
+const DNS_ATTEMPTS: u32 = 4;
+
 pub(super) async fn resolve_addresses(
     origin: &Origin,
     initiator: &blitz_traits::net::Initiator,
 ) -> Result<Vec<nagoya::reactor::socket::Addr>, Error> {
-    let host = origin.host.clone();
-    let port = origin.port;
-    let addresses = nagoya::spawn(async move {
-        nagoya::net::resolve(&host, port).map_err(|error| Error::Dns(error.to_string()))
-    })
-    .await
-    .ok_or_else(|| Error::Dns("resolver task was cancelled".to_owned()))??;
+    // A lookup lost to a dropped UDP answer fails the whole fetch (a page's script among
+    // them), so a failed or empty answer is asked again a few times before giving up.
+    let mut attempt = 0;
+    let addresses = loop {
+        attempt += 1;
+        let host = origin.host.clone();
+        let port = origin.port;
+        let result = nagoya::spawn(async move {
+            nagoya::net::resolve(&host, port).map_err(|error| Error::Dns(error.to_string()))
+        })
+        .await
+        .ok_or_else(|| Error::Dns("resolver task was cancelled".to_owned()))?;
+        match result {
+            Ok(addresses) if !addresses.is_empty() => break addresses,
+            Ok(_) | Err(Error::Dns(_)) if attempt < DNS_ATTEMPTS => {
+                // Concurrent lookups of one host can fail together; space the retries.
+                nagoya::sleep(std::time::Duration::from_millis(150 * u64::from(attempt))).await;
+            }
+            other => break other?,
+        }
+    };
 
     // Return the checked candidates to the transport, which dials these
     // socket addresses directly without resolving the hostname again.
