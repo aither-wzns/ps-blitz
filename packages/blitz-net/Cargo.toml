@@ -32,6 +32,11 @@ cache = [
     "dep:httpdate",
 ]
 tracing = ["dep:tracing"]
+# Off by default. Accept RSA certificate chains and RSA-PSS handshake
+# signatures, and offer TLS_AES_128_GCM_SHA256 after ChaCha20-Poly1305, for
+# servers that cannot meet the house ChaCha20 + ECC policy. The configuration is
+# fixed at build time; no connection switches profile after a failure.
+legacy-bullshit = ["dep:legacy-bullshit", "ps-rustcrypto/rsa-pss"]
 
 [dependencies]
 # Blitz dependencies
@@ -52,7 +57,10 @@ tracing = { workspace = true, optional = true }
 nagoya = { version = "^0.1.13", features = ["reactor"] }
 nago-rustls = { version = "^0.1.3", default-features = false }
 rustls = { version = "^0.23.40", default-features = false, features = ["std", "tls12"] }
-ps-rustcrypto = { version = "^0.4", default-features = false, features = ["std", "tls12", "zeroize"] }
+ps-rustcrypto = { version = "^0.6.2", default-features = false, features = ["std", "tls12", "zeroize"] }
+# Off by default: RSA verification and the TLS 1.3 AES-128-GCM suite, see the
+# legacy-bullshit feature.
+legacy-bullshit = { version = "^0.3.1", default-features = false, features = ["rustls-tls13-aes128-gcm"], optional = true }
 # HTTP/2 codec. Only the tokio io traits are used: no tokio runtime or reactor.
 h2 = "^0.4"
 tokio = { version = "^1", default-features = false }

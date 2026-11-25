@@ -2,9 +2,14 @@
 
 use std::sync::{Arc, OnceLock};
 
-use ps_rustcrypto::policy::{EccOnlyVerifier, ct::CtVerifier};
-use rustls::{RootCertStore, client::WebPkiServerVerifier, crypto::CryptoProvider};
+use ps_rustcrypto::policy::ct::CtVerifier;
+#[cfg(not(feature = "legacy-bullshit"))]
+use ps_rustcrypto::policy::EccOnlyVerifier;
+#[cfg(not(feature = "legacy-bullshit"))]
+use rustls::client::WebPkiServerVerifier;
+use rustls::{RootCertStore, crypto::CryptoProvider};
 
+#[cfg(not(feature = "legacy-bullshit"))]
 pub fn chacha_provider() -> Arc<CryptoProvider> {
     static PROVIDER: OnceLock<Arc<CryptoProvider>> = OnceLock::new();
     Arc::clone(PROVIDER.get_or_init(|| {
@@ -17,7 +22,27 @@ pub fn chacha_provider() -> Arc<CryptoProvider> {
     }))
 }
 
+/// The legacy-bullshit profile: ChaCha20-Poly1305 first, then
+/// TLS_AES_128_GCM_SHA256, with RSA-PSS handshake signatures and RSA
+/// certificate signatures verified.
+#[cfg(feature = "legacy-bullshit")]
+pub fn chacha_provider() -> Arc<CryptoProvider> {
+    static AES_128_GCM: rustls::Tls13CipherSuite =
+        legacy_bullshit::tls13::rustls_suite_from_chacha20(ps_rustcrypto::TLS13_CHACHA20_POLY1305_SHA256);
+    static PROVIDER: OnceLock<Arc<CryptoProvider>> = OnceLock::new();
+    Arc::clone(PROVIDER.get_or_init(|| {
+        let mut provider = ps_rustcrypto::provider_with_rsa_pss();
+        provider.cipher_suites = vec![
+            ps_rustcrypto::TLS13_CHACHA20_POLY1305_SHA256,
+            rustls::SupportedCipherSuite::Tls13(&AES_128_GCM),
+            ps_rustcrypto::TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,
+        ];
+        Arc::new(provider)
+    }))
+}
+
 /// Normal path/hostname/time validation with CT on public trust anchors.
+#[cfg(not(feature = "legacy-bullshit"))]
 pub fn certificate_verifier(
     roots: RootCertStore,
     public: RootCertStore,
@@ -32,6 +57,16 @@ pub fn certificate_verifier(
         .build()
         .map_err(|error| error.to_string())?;
     Ok(CtVerifier::public_only(inner, public))
+}
+
+/// The legacy-bullshit profile: every native anchor, RSA chains included,
+/// with CT on public trust anchors.
+#[cfg(feature = "legacy-bullshit")]
+pub fn certificate_verifier(
+    roots: RootCertStore,
+    public: RootCertStore,
+) -> Result<Arc<CtVerifier>, String> {
+    ps_rustcrypto::fallback::rsa_fallback_ct_verifier(roots, public).map_err(|error| error.to_string())
 }
 
 /// Load trusted platform configuration before the process loses file rights.
