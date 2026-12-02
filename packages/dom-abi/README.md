@@ -1,7 +1,7 @@
 # `dom-abi`
 
 The contracts between a WebAssembly guest and a DOM host. Types, enums and
-constants — there is no parser here, no DOM, no engine and no emitter.
+constants; there is no parser here, no DOM, no engine and no emitter.
 
 One dependency, `serde`, and `tests/only_serde.rs` is what keeps it that way.
 
@@ -52,7 +52,7 @@ artifact to report a change that did not touch them.
 
 Independence is not a claim, it is a property that has to be maintained. No
 module may consult another module's constant, and `tests/versions.rs` reads the
-source to assert that none does — outside doc comments, which are exempt
+source to assert that none does; outside doc comments, which are exempt
 because each constant is documented as independent of the other two and that
 means naming them.
 
@@ -64,7 +64,7 @@ collected here as an index, not as their home.
 ### 1. No computation
 
 A binding is an opaque slot. There is no expression type in `template` and there
-must never be one — not a small one, not "just for concatenation".
+must never be one; not a small one, not "just for concatenation".
 
 The absence is the feature. A template that cannot compute is one whose entire
 behaviour is "put this value in this place", which is what separates
@@ -74,7 +74,7 @@ it stops existing. Every expressive gap this creates closes the same way: the
 guest computes the value and writes it to a binding.
 
 `AttrValue::Variant` is the one shape that looks like the rule being bent. It is
-closed — three atoms and a boolean, no nesting, no growth — where an expression
+closed; three atoms and a boolean, no nesting, no growth; where an expression
 type is open, and it exists so that a variant class list stays a compile-time
 set of atoms instead of becoming per-frame string traffic. If a third
 alternative is ever needed it is a new variant, not a fourth field.
@@ -86,7 +86,7 @@ Templates ship separately from their guests: cached, CDN-hosted, embedded in a
 reads it.
 
 If a binding were "the third hole in document order", inserting a static
-`<span>` above it — a change that cannot affect behaviour — would renumber it,
+`<span>` above it; a change that cannot affect behaviour; would renumber it,
 and a guest compiled against the old numbering would write the wrong value into
 the wrong hole with no error anywhere. So `BindingId`s are assigned, stable
 across recompilations that do not change the binding, and never reused. Position
@@ -113,8 +113,8 @@ the other thing, which is worse because it is intermittent.
 ### 4. Nothing data-derived becomes an atom
 
 **Atoms are never released.** No free list, no refcount, no eviction. That is
-right for names — tag names, attribute names, event names, values from a set
-fixed at compile time — because a page's vocabulary is small and stops growing
+right for names; tag names, attribute names, event names, values from a set
+fixed at compile time; because a page's vocabulary is small and stops growing
 once it is known, so an interned name costs its bytes once and is free
 thereafter however many elements use it.
 
@@ -139,7 +139,7 @@ one thing with no free list, which is what row keys drawn from data need.
 
 The reason matters more than the rule. Two independent reconciliations agree
 only if they run the same algorithm down to duplicate handling and removal
-order — and `map.rs` permits duplicate keys, chaining them through
+order; and `map.rs` permits duplicate keys, chaining them through
 `new_indices_next`. Reconciling on a row id removes that requirement instead of
 documenting it.
 
@@ -156,7 +156,7 @@ dispatch.
 
 Dispatch is deferred: the host records which listeners matched, finishes
 propagating, releases the document, and only then calls the guest. So a handler
-cannot cancel an event it has not been called for yet — by the time it runs,
+cannot cancel an event it has not been called for yet; by the time it runs,
 propagation is over. A runtime `stopPropagation()` would be a method that
 compiles, runs and does nothing.
 
@@ -170,7 +170,7 @@ click rather than the second.
 
 **The hash is over the parsed structure, not over the encoded bytes.**
 
-The alternative — specify a canonical text form and hash that — was rejected for
+The alternative; specify a canonical text form and hash that; was rejected for
 the reason that makes the decision necessary in the first place. A text encoding
 hashes differently for the same meaning depending on whitespace, on indentation,
 on how the emitter renders an empty sequence, and on field order if the format
@@ -186,13 +186,13 @@ code and no shared encoder are involved.
 
 Excluded from the hash: `Template::hash` itself, and the debug names
 (`Template::name`, `Binding::debug`, `Component::debug`). Excluding the names is
-what makes renaming free — a rename does not invalidate a cache and does not
+what makes renaming free; a rename does not invalidate a cache and does not
 break a `Component` reference. Two templates differing only in their names
 collide, which is correct: they render identically.
 
 A tag is assigned once and never changes. Reordering them would change the hash
-of every template using the affected variant, and — worse than invalidating
-caches — would make two compilers at different versions disagree about a
+of every template using the affected variant, and; worse than invalidating
+caches; would make two compilers at different versions disagree about a
 component's identity.
 
 ### The algorithm and its prefix
@@ -205,7 +205,7 @@ some other prefix, and an old reader rejects it as an unknown algorithm rather
 than comparing 64 hex digits of a different function against 64 of this one and
 concluding the content differs.
 
-`ContentHash` does not compute hashes and cannot — a hash function is a
+`ContentHash` does not compute hashes and cannot; a hash function is a
 dependency and this crate has one. It carries the value and validates its shape:
 prefix, length, lowercase hex. Uppercase is rejected rather than normalised,
 because two spellings of one hash compare unequal as strings and this type is
@@ -231,7 +231,7 @@ leak. A well-typed template can be nonsense.
 
 So **both sides still validate**, and the runtime validates **independently**
 rather than trusting that the compiler already did. A template can arrive from a
-CDN. It did not necessarily come from your compiler — and even when it did, it
+CDN. It did not necessarily come from your compiler; and even when it did, it
 came from whichever version of your compiler was current when it was cached.
 
 ## Tests

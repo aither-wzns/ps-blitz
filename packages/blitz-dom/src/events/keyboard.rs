@@ -55,14 +55,14 @@ pub(crate) fn handle_key_or_input_event<F: FnMut(DomEvent)>(
          * Matched on the physical `code` as well as the character, the same way
          * `clipboard_command` does for text inputs. Reading only `key` meant a
          * layout that puts something else on that key, or a modifier that
-         * rewrites the character, produced no copy at all — the keystroke
+         * rewrites the character, produced no copy at all; the keystroke
          * simply did nothing, with no way to tell it apart from an empty
          * selection.
          *
          * A focused text input no longer suppresses this. It used to: the
          * assumption was that a focused field owns the keystroke, but an app
-         * whose composer holds focus permanently — which is the normal state of
-         * a chat window — could then never copy from its own transcript, and
+         * whose composer holds focus permanently; which is the normal state of
+         * a chat window; could then never copy from its own transcript, and
          * the selection the user could see highlighted was not what got copied.
          * What decides now is where the selection actually is: a field with a
          * selection of its own keeps the keystroke, and otherwise the document
@@ -329,8 +329,8 @@ fn implicit_form_submission<F: FnMut(DomEvent)>(
 ///
 /// Copying from the transcript was unreliable in a way that looked random: the
 /// keystroke was matched on the character alone, so anything that changed the
-/// character — a non-QWERTY layout, a modifier combination the platform folds
-/// into it — produced no copy and no error either.
+/// character; a non-QWERTY layout, a modifier combination the platform folds
+/// into it; produced no copy and no error either.
 #[cfg(test)]
 mod copy_chord_tests {
     use super::*;

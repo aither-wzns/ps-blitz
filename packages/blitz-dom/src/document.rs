@@ -2472,7 +2472,7 @@ impl BaseDocument {
     ///   bits. Hover is then re-resolved against the pointer position by
     ///   [`Self::refresh_hover`] at the end of the next resolve pass (the
     ///   analogue of WebKit's "fake mouse move"), which corrects the bridge
-    ///   value — including cases where the removed node overflowed its
+    ///   value; including cases where the removed node overflowed its
     ///   ancestor's box, so the ancestor was never truly under the pointer.
     /// - Focus resets to the body (encoded as `None`), running blur
     ///   side-effects (clearing focus element state and disabling IME for
@@ -3450,7 +3450,7 @@ impl BaseDocument {
     /// Snapshot a node and act on it, if it is still there.
     ///
     /// Tolerant of a node that has gone, because the ids reaching this are
-    /// remembered across events — focus, hover, the last press — and the node
+    /// remembered across events; focus, hover, the last press; and the node
     /// they name can be removed between one event and the next. Indexing
     /// directly turned that ordinary case into a panic inside an event handler.
     pub fn snapshot_node_and(&mut self, node_id: NodeId, cb: impl FnOnce(&mut Node)) {
@@ -4115,7 +4115,7 @@ impl BaseDocument {
         self.stylist.device()
     }
 
-    /// The cursor to show, where `None` means `cursor: none` — hide it.
+    /// The cursor to show, where `None` means `cursor: none`; hide it.
     ///
     /// `None` is an answer, not the absence of one. The shell hides the pointer
     /// when it sees `None`, so every path that means "nothing to say here" must
@@ -4139,7 +4139,7 @@ impl BaseDocument {
         if let Some(subdoc) = node.subdoc().map(|doc| doc.inner()) {
             // Only delegate when the sub-document has hover state of its own.
             // Without this check an embedded document that has not been hovered
-            // yet answers `None` — meaning "I have no hover node" — and the
+            // yet answers `None`; meaning "I have no hover node"; and the
             // pointer disappears the moment it enters the page area, which is
             // every page in a browser built on sub-documents.
             if subdoc.hover_hit_node_id.is_some() || subdoc.get_hover_node_id().is_some() {
@@ -5771,7 +5771,7 @@ mod hover_state_tests {
     /// Regression test: hovering bare text wrapped in an anonymous block must
     /// report a text cursor. The hit node for such text is the anonymous
     /// inline root itself, while the *stored* hover target is canonicalized to
-    /// the containing element — the cursor must be derived from the precise
+    /// the containing element; the cursor must be derived from the precise
     /// hit node, not the canonical target.
     #[test]
     fn hovering_text_in_anonymous_block_reports_text_cursor() {
@@ -5905,7 +5905,7 @@ mod font_face_override_tests {
     /// so `load_resource` registered fonts with `info_override = None` and
     /// parley fell back to the TTF's internal `name` table. After the fix,
     /// `Resource::Font` carries `FontFaceOverrides` and `load_resource`
-    /// builds a `FontInfoOverride` from them — meaning a CSS-declared
+    /// builds a `FontInfoOverride` from them; meaning a CSS-declared
     /// `font-family` alias wins over the file's own metadata.
     ///
     /// We drive `load_resource` directly with a fabricated response rather
@@ -5931,7 +5931,7 @@ mod font_face_override_tests {
 
         // Drive `load_resource` with a `Resource::Font` whose overrides
         // assert the CSS-side family name. We use the bullet font as a
-        // valid font payload — its internal `name` table is irrelevant to
+        // valid font payload; its internal `name` table is irrelevant to
         // the assertion; what matters is whether the override wins.
         let response = ResourceLoadResponse {
             request_id: 0,

@@ -72,7 +72,7 @@ fn record_visit_inner(history: &mut VecDeque<HistoryEntry>, entry: HistoryEntry)
 }
 
 // No-ops if the entry has aged out before the background favicon probe
-// finished — the visit has already been pushed past the cap.
+// finished; the visit has already been pushed past the cap.
 fn set_favicon_by_id_inner(
     history: &mut VecDeque<HistoryEntry>,
     id: HistoryEntryId,
@@ -145,7 +145,7 @@ impl HistoryService {
 }
 
 // Hop sync sqlite work off the calling thread when a tokio runtime is bound.
-// If no runtime is bound we drop the write rather than blocking the caller —
+// If no runtime is bound we drop the write rather than blocking the caller;
 // history is best-effort, and silently running sync I/O on the UI thread
 // would mask the bug. `debug_assert!` surfaces it in development.
 fn dispatch_disk_write(f: impl FnOnce() + Send + 'static) {

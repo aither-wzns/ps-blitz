@@ -16,7 +16,7 @@ const MAX_HISTORY_SUGGESTIONS: usize = 6;
 
 #[derive(Clone, PartialEq)]
 pub enum SuggestionKind {
-    /// Use the literal urlbar text — same parse-or-search path as Enter on a bare input.
+    /// Use the literal urlbar text; same parse-or-search path as Enter on a bare input.
     Literal,
     // Boxed so an empty-variant Suggestion (Literal, Search) doesn't pay the
     // worst-case enum size set by HistoryEntry.
@@ -231,7 +231,7 @@ pub fn provide_url_suggester(browsing_history: Store<BrowsingHistory>) {
 ///
 /// `selected_idx` indexes into the flat suggestion vec (0-based). Section
 /// headers are visual only and are not counted in the index. Hover only
-/// produces a visual highlight (via the CSS `:hover` rule) — the
+/// produces a visual highlight (via the CSS `:hover` rule); the
 /// keyboard-selected row stays selected. Selection state itself is owned by
 /// the parent, which receives picks via `on_pick`.
 #[component]
@@ -378,7 +378,7 @@ mod tests {
         };
 
         // Bound test runtime in case the worker ever fails to terminate on
-        // channel close — without a timeout a regression would hang CI.
+        // channel close; without a timeout a regression would hang CI.
         let _ = tokio::time::timeout(Duration::from_secs(2), run_worker(cmd_rx, publish)).await;
 
         Arc::try_unwrap(captured)
@@ -389,7 +389,7 @@ mod tests {
 
     /// Synchronous nucleo driver for tests that only care about the assembled
     /// output for a single (entries, query) pair. Skips the async worker and
-    /// channel plumbing — we have separate `#[tokio::test]`s for those.
+    /// channel plumbing; we have separate `#[tokio::test]`s for those.
     fn build_suggestions_sync(query: &str, recent: &VecDeque<HistoryEntry>) -> Vec<Suggestion> {
         if query.is_empty() {
             return assemble_suggestions(query, &[]);
@@ -521,7 +521,7 @@ mod tests {
     #[test]
     fn fuzzy_matches_subsequence_not_just_substring() {
         // "rstlng" is not a substring of any field, but is a subsequence of
-        // "rust-lang.org" — fuzzy matching should still surface it.
+        // "rust-lang.org"; fuzzy matching should still surface it.
         let h = history(vec![entry_with_title("https://rust-lang.org/", "Rust")]);
         let suggestions = build_suggestions_sync("rstlng", &h);
         assert_eq!(count_history(&suggestions), 1);
@@ -530,7 +530,7 @@ mod tests {
     #[test]
     fn ranks_better_match_above_weaker_match() {
         // A strong contiguous match outranks a weaker subsequence match
-        // regardless of input order — fuzzy ranking is global, not recency.
+        // regardless of input order; fuzzy ranking is global, not recency.
         let h = history(vec![
             entry_with_title("https://r.example.com/u/s/t", "Other"),
             entry_with_title("https://rust-lang.org/", "The Rust Programming Language"),

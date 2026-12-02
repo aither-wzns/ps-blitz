@@ -34,7 +34,7 @@
 //! calling convention can change without invalidating a single cached
 //! template: the templates did not change, so making them look as though they
 //! had would throw away every artifact in every cache to describe a change that
-//! did not touch them. The converse holds too — a new node variant is not a
+//! did not touch them. The converse holds too; a new node variant is not a
 //! reason to re-check a linkage that still works.
 //!
 //! Independence is not a claim, it is a property that has to be maintained: no

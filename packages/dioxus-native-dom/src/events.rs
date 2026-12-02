@@ -743,7 +743,7 @@ mod tests {
     /// from a spawned task lands here every time. Before the queue, this test
     /// panicked with `RefCell already borrowed` on the `set_focus` line.
     ///
-    /// The borrow below stands in for the one `poll` is holding — what matters
+    /// The borrow below stands in for the one `poll` is holding; what matters
     /// is only that the document is borrowed when the request is made.
     #[test]
     fn focus_requested_while_the_document_is_borrowed_is_applied_later() {

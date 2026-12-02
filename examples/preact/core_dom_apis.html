@@ -94,7 +94,7 @@
     <span class="tags"><span class="tag wpt">wpt</span></span></li>
   <li><code>window.scrollTo()</code>, <code>window.scrollX</code> / <code>window.scrollY</code>
     <span class="tags"><span class="tag react">react</span></span></li>
-  <li><code>document</code> — global render root / default view
+  <li><code>document</code>; global render root / default view
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
   <li><code>document.documentElement</code>
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
@@ -166,7 +166,7 @@
     <span class="tags"><span class="tag react">react</span></span></li>
   <li><code>element.append()</code> <span class="tag extra">extra</span> (natural companion to <code>prepend</code>)</li>
   <li><code>element.replaceWith()</code>, <code>before()</code>, <code>after()</code> <span class="tag extra">extra</span></li>
-  <li><code>element.moveBefore()</code> — state-preserving move (feature-detected)
+  <li><code>element.moveBefore()</code>; state-preserving move (feature-detected)
     <span class="tags"><span class="tag react">react</span></span></li>
   <li><code>element.insertAdjacentText()</code> (<code>insertAdjacentElement</code>/<code>insertAdjacentHTML</code> <span class="tag extra">extra</span>)
     <span class="tags"><span class="tag wpt">wpt</span></span></li>
@@ -245,7 +245,7 @@
     <span class="tags"><span class="tag preact">preact</span><span class="tag wpt">wpt</span></span></li>
   <li><code>element.dataset</code>
     <span class="tags"><span class="tag react">react</span></span></li>
-  <li><code>element[prop] = value</code> — direct IDL property assignment when <code>prop in element</code>
+  <li><code>element[prop] = value</code>; direct IDL property assignment when <code>prop in element</code>
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span></span></li>
 </ul>
 <h3>Commonly reflected IDL properties</h3>
@@ -262,7 +262,7 @@
 
 <h2>6. Text &amp; HTML content</h2>
 <ul>
-  <li><code>characterData.data</code> (read/write — text &amp; comment nodes)
+  <li><code>characterData.data</code> (read/write; text &amp; comment nodes)
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
   <li><code>node.textContent</code> (read/write)
     <span class="tags"><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
@@ -276,12 +276,12 @@
 <ul>
   <li><code>element.style</code> (read)
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
-  <li><code>style.cssText</code> (write — bulk set / clear)
+  <li><code>style.cssText</code> (write; bulk set / clear)
     <span class="tags"><span class="tag preact">preact</span></span></li>
-  <li><code>style.setProperty(name, value)</code> — custom properties (<code>--*</code>) &amp; general props
+  <li><code>style.setProperty(name, value)</code>; custom properties (<code>--*</code>) &amp; general props
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span></span></li>
   <li><code>style.removeProperty()</code> / <code>getPropertyValue()</code> <span class="tag extra">extra</span></li>
-  <li><code>style[prop] = value</code> — individual camelCase properties (e.g. <code>gridColumn</code>, <code>minWidth</code>)
+  <li><code>style[prop] = value</code>; individual camelCase properties (e.g. <code>gridColumn</code>, <code>minWidth</code>)
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
   <li><code>style.cssFloat</code>
     <span class="tags"><span class="tag react">react</span></span></li>
@@ -322,7 +322,7 @@
 <h2>10. Events (<code>EventTarget</code> / <code>Event</code>)</h2>
 <h3>Registration &amp; dispatch</h3>
 <ul>
-  <li><code>target.addEventListener(type, listener, options)</code> — <code>{ capture, passive, once }</code>
+  <li><code>target.addEventListener(type, listener, options)</code>; <code>{ capture, passive, once }</code>
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
   <li><code>target.removeEventListener(type, listener, options)</code>
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
@@ -377,7 +377,7 @@
     <span class="tags"><span class="tag react">react</span></span></li>
   <li><code>element.animate()</code>, <code>element.getAnimations()</code>, <code>Animation</code> control (<code>cancel</code>, <code>pause</code>, <code>finished</code>, <code>getTiming</code>, <code>getKeyframes</code>)
     <span class="tags"><span class="tag react">react</span></span></li>
-  <li><code>document.startViewTransition()</code> — View Transitions API
+  <li><code>document.startViewTransition()</code>; View Transitions API
     <span class="tags"><span class="tag react">react</span></span></li>
   <li><code>requestAnimationFrame()</code> (+ <code>cancelAnimationFrame</code> <span class="tag extra">extra</span>)
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span></span></li>
@@ -385,7 +385,7 @@
     <span class="tags"><span class="tag preact">preact</span><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
   <li><code>setInterval()</code> / <code>clearInterval()</code> <span class="tag extra">extra</span></li>
   <li><code>queueMicrotask()</code> <span class="tag extra">extra</span></li>
-  <li><code>MessageChannel</code> + <code>MessagePort</code> (<code>postMessage</code>, <code>onmessage</code>, <code>start</code>) — scheduler task loop
+  <li><code>MessageChannel</code> + <code>MessagePort</code> (<code>postMessage</code>, <code>onmessage</code>, <code>start</code>); scheduler task loop
     <span class="tags"><span class="tag react">react</span><span class="tag wpt">wpt</span></span></li>
 </ul>
 
@@ -417,7 +417,7 @@
 
 <h2>14. Security integration</h2>
 <div class="note">
-  <strong>Trusted Types</strong> — when enabled, React passes
+  <strong>Trusted Types</strong>; when enabled, React passes
   <code>TrustedHTML</code> / <code>TrustedScriptURL</code> values straight through to
   <code>innerHTML</code> and URL-bearing attributes rather than stringifying them.
   <span class="tags"><span class="tag react">react</span></span>
@@ -429,7 +429,7 @@
       and relies heavily on the <code>element[prop] = value</code> fallback guarded by
       <code>prop in element</code>. It does not use <code>classList</code>, <code>cloneNode</code>,
       <code>textContent</code>, <code>getAttribute</code>, or the NS attribute variants.
-      <code>preact/hooks</code> touches no element APIs — only <code>requestAnimationFrame</code>,
+      <code>preact/hooks</code> touches no element APIs; only <code>requestAnimationFrame</code>,
       <code>setTimeout</code>, and <code>clearTimeout</code>.</li>
   <li><strong>React</strong> has by far the largest surface: both element-creation calls,
       a full synthetic event system with the entire native event-name table, the

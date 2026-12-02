@@ -4,7 +4,7 @@
 //! "Every" is not "any": an ancestor does not clip a positioned box whose
 //! containing block is outside that ancestor (CSS 2.1 11.1.1). Getting that
 //! backwards clips things that are meant to hang outside their parent, which
-//! is a whole idiom — the application's own panel-edge chevron is
+//! is a whole idiom; the application's own panel-edge chevron is
 //! `absolute left-full`, drawn deliberately beyond its parent's right edge.
 
 use anyrender::render_to_buffer;

@@ -230,7 +230,7 @@ pub fn text_content_len(doc: &BaseDocument, node: NodeId) -> Result<usize> {
 ///
 /// So this does not remove a copy, it removes an **allocation**: the bytes land
 /// in the caller's buffer instead of in a `String` that is then copied there.
-/// The price is a second traversal — one pass to measure, one to fill — because
+/// The price is a second traversal; one pass to measure, one to fill; because
 /// the "nothing is written unless it all fits" guarantee cannot be honoured by
 /// a single streaming pass that discovers the overflow halfway through.
 ///

@@ -1,10 +1,10 @@
-//! `get_cursor` returning `None` means `cursor: none` — hide the pointer.
+//! `get_cursor` returning `None` means `cursor: none`; hide the pointer.
 //!
 //! The shell acts on that literally: `None` calls `set_cursor_visible(false)`.
 //! So every path meaning "I have nothing to say about the cursor here" has to
 //! answer `Default`, not `None`, or the pointer disappears wherever that path
-//! is taken. It used to be taken by three separate `?`s — no hover node, no
-//! primary styles, and an un-hovered sub-document — and the last of those is
+//! is taken. It used to be taken by three separate `?`s; no hover node, no
+//! primary styles, and an un-hovered sub-document; and the last of those is
 //! reached by simply moving the mouse into page content in any browser that
 //! embeds its pages as sub-documents.
 
@@ -92,7 +92,7 @@ fn a_pointer_cursor_survives_over_a_link() {
 fn entering_an_unhovered_subdocument_does_not_hide_the_cursor() {
     // The shape a browser has: the page lives in a sub-document, and the
     // pointer crosses into it from chrome that is in the outer document. The
-    // outer hit lands on the frame, which delegates to the inner document —
+    // outer hit lands on the frame, which delegates to the inner document;
     // and that inner document has no hover state yet, because nothing has
     // hovered it. Delegating its "no hover node" answer straight through
     // reads as `cursor: none` and the pointer vanishes on entry.

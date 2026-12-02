@@ -8,11 +8,11 @@
 //! `render_element` and the viewport cull use the value raw.
 //!
 //! The result is a sub-document whose contents paint in the right place while
-//! its page background paints at twice the offset — off the bottom-right of
+//! its page background paints at twice the offset; off the bottom-right of
 //! wherever it should be. It hides in two ways: the top level normally has zero
 //! insets, so `0 * scale` is still `0`, and a headless capture renders a
 //! standalone document at origin. It only appears in a real window, at a
-//! device scale above 1, for a page embedded as a sub-document — which is
+//! device scale above 1, for a page embedded as a sub-document; which is
 //! every page in the browser, on every HiDPI display.
 
 use blitz_dom::DocumentConfig;

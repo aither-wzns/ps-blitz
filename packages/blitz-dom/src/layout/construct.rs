@@ -502,7 +502,7 @@ fn classify_flow_children(
             .unwrap_or(Display::inline());
         if matches!(display.inside(), DisplayInside::Contents) {
             // Transparent for box generation: the contents node casts
-            // no vote itself — its children decide.
+            // no vote itself; its children decide.
             classification.has_contents = true;
             classify_flow_children(doc, child.layout_dom_children(), classification);
         } else if matches!(display.inside(), DisplayInside::None) {

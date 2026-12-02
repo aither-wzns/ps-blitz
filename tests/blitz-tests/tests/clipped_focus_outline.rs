@@ -36,7 +36,7 @@ fn render(doc: &mut HtmlDocument) -> Vec<u8> {
 
 /// Coloured pixels.
 ///
-/// The fixture is deliberately achromatic — a white page and a `#111` track —
+/// The fixture is deliberately achromatic; a white page and a `#111` track;
 /// so anything with colour in it came from the blue focus outline and nothing
 /// else. Testing "not white and not black" instead catches the track's own
 /// antialiased edge, which is a correct grey and not the subject.

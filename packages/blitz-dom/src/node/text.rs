@@ -52,7 +52,7 @@ fn history_command(event: &BlitzKeyEvent) -> Option<HistoryCommand> {
 ///
 /// The whole value, not a diff. A text input holds a single line or a short
 /// message rather than a document, so the simplest thing that is always correct
-/// beats a delta encoding that has to be right about every mutation path —
+/// beats a delta encoding that has to be right about every mutation path;
 /// typing, IME preedit, paste, cut, drag, and the Apple standard keybindings
 /// all reach the buffer through parley's driver, and a snapshot cannot miss one.
 ///
@@ -96,7 +96,7 @@ pub struct TextEditHistory {
     /// tested against it for continuation. Follows the editor.
     current: Option<TextEditSnapshot>,
     /// The state the in-flight run of typing began from, held still while the
-    /// run continues. This, not [`Self::current`], is what an undo restores —
+    /// run continues. This, not [`Self::current`], is what an undo restores;
     /// otherwise undo walks back one character at a time.
     burst: Option<TextEditSnapshot>,
     /// Set while an undo or redo is applying, so restoring a snapshot cannot
@@ -114,10 +114,10 @@ impl TextEditHistory {
     /// Typing is coalesced so one undo removes a word or a run, not a single
     /// character: an undo per keystroke is technically faithful and unusable.
     /// A run continues while text is only being appended at the caret and the
-    /// character added is not whitespace — a space or a newline ends the run,
+    /// character added is not whitespace; a space or a newline ends the run,
     /// which is what makes undo land on word and line boundaries.
     ///
-    /// Anything else — a deletion, a paste, a caret move, a selection replaced —
+    /// Anything else; a deletion, a paste, a caret move, a selection replaced;
     /// starts a new entry, because those are the edits a user thinks of as one
     /// action.
     fn continues_burst(previous: &TextEditSnapshot, next: &TextEditSnapshot) -> bool {
@@ -179,8 +179,8 @@ impl TextEditHistory {
         self.redo.clear();
 
         // `burst` is the state the current run of typing began from, and it is
-        // what an undo has to restore. Advancing it per keystroke — which is
-        // what overwriting `current` here used to do — is why undo removed a
+        // what an undo has to restore. Advancing it per keystroke; which is
+        // what overwriting `current` here used to do; is why undo removed a
         // single character instead of the whole word.
         let burst = self.burst.as_ref().unwrap_or(&previous);
         if Self::continues_burst(burst, &snapshot) {
@@ -886,7 +886,7 @@ impl TextInputData {
         command: &str,
     ) -> Option<GeneratedTextInputEvent> {
         // AppKit routes a large part of macOS text editing here rather than
-        // through `apply_keypress_event` — every delete, transpose and kill —
+        // through `apply_keypress_event`; every delete, transpose and kill;
         // so an undo stack fed only by keypresses would miss them.
         self.record_history();
 
@@ -1581,7 +1581,7 @@ mod history_tests {
 
         // "first " and not "first": the space closed the run, so the state the
         // next run began from is the one with the separator already typed. That
-        // is where Chrome and Firefox land too — the boundary belongs to the
+        // is where Chrome and Firefox land too; the boundary belongs to the
         // text that preceded it, not to the word being started.
         assert_eq!(
             input.text(),
@@ -1684,7 +1684,7 @@ mod history_tests {
     /// The chord must not reach the buffer as text.
     ///
     /// `history_command` returns before any mutation, so undo cannot also
-    /// insert a `z` — which is what an unhandled chord would have done.
+    /// insert a `z`; which is what an unhandled chord would have done.
     #[test]
     fn the_undo_chord_does_not_type_its_own_character() {
         let mut input = Input::new();

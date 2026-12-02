@@ -419,14 +419,14 @@ impl<'dom, 'a> BlitzDomPainter<'dom, 'a> {
         // the parent's coordinates, while `overflow` is node-local starting at
         // the origin and `screen_transform` already carries `box_position`.
         // Union'ing the two mixes coordinate spaces, and the transform then adds
-        // the node's position a second time — inflating the bounding box toward
+        // the node's position a second time; inflating the bounding box toward
         // twice the node's offset, so elements far down a page never satisfy the
         // cull test and get painted while entirely off screen.
         //
         // Its purpose is only to be a floor for a node whose overflow has not
         // been resolved yet (`scrollable_overflow` starts at ZERO, and culling
         // on that would drop the node entirely). Expressed in the same space as
-        // `overflow` — node-local, device pixels — it is exactly the rect
+        // `overflow`; node-local, device pixels; it is exactly the rect
         // `resolve_transforms` seeds the overflow with, so it keeps working as a
         // fallback and contributes nothing once the real value is in.
         let local_border_box = Rect::new(0.0, 0.0, box_size.width, box_size.height);
@@ -462,8 +462,8 @@ impl<'dom, 'a> BlitzDomPainter<'dom, 'a> {
 
         // A clip that clips nothing still costs a full layer.
         //
-        // `should_clip` asks whether the box *may* clip — any `overflow` other
-        // than `visible` sets it — and Tailwind-shaped CSS puts `overflow-hidden`
+        // `should_clip` asks whether the box *may* clip; any `overflow` other
+        // than `visible` sets it; and Tailwind-shaped CSS puts `overflow-hidden`
         // on wrappers defensively, so on a real page most of these boxes have
         // nothing sticking out of them. Every one still pushed a layer, and a
         // layer is the most expensive thing in a frame: a `render_to_texture`, a
@@ -471,7 +471,7 @@ impl<'dom, 'a> BlitzDomPainter<'dom, 'a> {
         // audit of pathscale.com found 73 of 80 clipped nothing at all.
         //
         // The conditions are deliberately narrow, because getting this wrong
-        // draws content that should have been cut off — a visible defect, not a
+        // draws content that should have been cut off; a visible defect, not a
         // slow frame:
         //
         // - zero border width, so the padding box the clip uses is exactly the
@@ -542,7 +542,7 @@ impl<'dom, 'a> BlitzDomPainter<'dom, 'a> {
         // layer is only pushed when the element has a `clip-path`. Building the
         // border box unconditionally as a fallback therefore allocated a
         // `BezPath`, transformed it, and handed it to a function that returns
-        // before looking at it — once per element, every frame, for the
+        // before looking at it; once per element, every frame, for the
         // overwhelming majority of elements, which have no `clip-path` at all.
         //
         // `BezPath::new` wraps `Vec::new`, so the unused branch does not

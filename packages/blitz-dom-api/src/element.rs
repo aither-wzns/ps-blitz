@@ -30,7 +30,7 @@ pub(crate) fn read_attr(doc: &BaseDocument, node_id: NodeId, name: &str) -> Opti
 ///
 /// `to_ascii_lowercase` maps each ASCII byte to one ASCII byte and leaves every
 /// other byte alone, so byte length is preserved and this is exactly the
-/// comparison [`read_attr`]'s callers make — one byte at a time instead of one
+/// comparison [`read_attr`]'s callers make; one byte at a time instead of one
 /// `String` up front.
 fn local_matches(local: &str, name: &str) -> bool {
     local.len() == name.len()
@@ -44,9 +44,9 @@ fn local_matches(local: &str, name: &str) -> bool {
 ///
 /// # Why this is allowed to return a borrow
 ///
-/// The crate's borrow discipline — every reader returns an owned value, so no
+/// The crate's borrow discipline; every reader returns an owned value, so no
 /// borrow survives a call and a runtime re-entering between operations cannot
-/// find a live one — is a rule about the **public** surface. This is
+/// find a live one; is a rule about the **public** surface. This is
 /// `pub(crate)`, its borrow never escapes the function that took it, and every
 /// public caller either clones it or writes it into a buffer the caller
 /// supplied. The discipline is intact; what changes is that the copy is no
@@ -125,8 +125,8 @@ pub fn remove_attribute(doc: &mut BaseDocument, node: NodeId, name: &str) -> Res
 
 /// `element.hasAttribute(name)`.
 ///
-/// Allocates nothing. It used to allocate twice — the lowercased name, and a
-/// clone of the attribute's whole value, thrown away to answer a boolean —
+/// Allocates nothing. It used to allocate twice; the lowercased name, and a
+/// clone of the attribute's whole value, thrown away to answer a boolean;
 /// which is a cost with no boundary traffic at all to justify it. See
 /// MAPPING.md.
 pub fn has_attribute(doc: &BaseDocument, node: NodeId, name: &str) -> Result<bool> {
@@ -140,9 +140,9 @@ pub fn has_attribute(doc: &BaseDocument, node: NodeId, name: &str) -> Result<boo
 /// again into wherever it actually wanted the bytes. This writes into that
 /// destination directly, so the intermediate never exists.
 ///
-/// - `Ok(None)` — the attribute is absent, which is the DOM's `null` and is not
+/// - `Ok(None)`; the attribute is absent, which is the DOM's `null` and is not
 ///   the same as present-and-empty. `out` is untouched.
-/// - `Ok(Some(len))` — `len` is the value's **full** byte length, always. The
+/// - `Ok(Some(len))`; `len` is the value's **full** byte length, always. The
 ///   bytes were written to `out[..len]` if and only if `len <= out.len()`; a
 ///   value that does not fit leaves `out` untouched rather than truncated,
 ///   because half a UTF-8 string is not a string.
@@ -412,7 +412,7 @@ mod tests {
         let id = attached_div(&mut doc, body);
         set_attribute(&mut doc, id, "data-role", "panel").unwrap();
 
-        // Too small by one. Nothing is written — not four bytes of `pane`.
+        // Too small by one. Nothing is written; not four bytes of `pane`.
         let mut buf = [b'.'; 4];
         assert_eq!(
             get_attribute_into(&doc, id, "data-role", &mut buf).unwrap(),

@@ -8,7 +8,7 @@
 //!
 //! `backdrop-filter` is the one still missing, and it is missing lower down:
 //! its input is `FilterSource::BackgroundImage`, which appears exactly once in
-//! all of vello — as an enum variant, referenced by nothing.
+//! all of vello; as an enum variant, referenced by nothing.
 
 use anyrender::render_to_buffer;
 use anyrender_vello_cpu::VelloCpuImageRenderer;

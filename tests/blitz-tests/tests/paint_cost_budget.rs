@@ -6,8 +6,8 @@
 //! for CI, so the guard never got written and the cost drifted unobserved.
 //!
 //! These assert deterministic proxies instead. Layer pushes are the one the
-//! renderer pays most for — each is a `render_to_texture`, a separate
-//! composite, and the largest single item in a frame on a real page — and the
+//! renderer pays most for; each is a `render_to_texture`, a separate
+//! composite, and the largest single item in a frame on a real page; and the
 //! count for a given document is exactly reproducible, so it can be asserted
 //! in CI without a millisecond anywhere.
 //!
@@ -196,7 +196,7 @@ fn a_page_of_ordinary_content_stays_within_its_layer_budget() {
 ///
 /// Ignored by default and deliberately not a criterion bench: criterion is a
 /// heavy dev-dependency that would be compiled on every `cargo test`, and
-/// timing has no place in CI here — it is far too noisy to fail a build on,
+/// timing has no place in CI here; it is far too noisy to fail a build on,
 /// which is exactly why the budgets above assert layer counts instead.
 ///
 /// This is for the other half of the question, the part budgets cannot see: a
@@ -337,8 +337,8 @@ fn a_scrolled_container_still_clips() {
     // scroll guard in the skip condition: content tall enough to scroll also
     // fails the fits-the-box test, so the layer is kept either way. The guard
     // is there for the case a fits-the-box element still carries a stale
-    // offset — content shrinking under a scrolled container, which is what
-    // clamp_scroll_offsets exists to correct — and it is cheap defensiveness
+    // offset; content shrinking under a scrolled container, which is what
+    // clamp_scroll_offsets exists to correct; and it is cheap defensiveness
     // rather than something this test proves.
     let html = "<html><body style='margin:0;background:#fff'>\
                 <div id='s' style='overflow:scroll;width:100px;height:50px'>\
@@ -355,7 +355,7 @@ fn a_scrolled_container_still_clips() {
 #[test]
 fn a_rounded_clip_still_cuts_its_corners() {
     // Content fits the rectangle exactly, so the rectangular test says the clip
-    // is unnecessary — but a rounded clip still has to cut the corners.
+    // is unnecessary; but a rounded clip still has to cut the corners.
     let html = "<html><body style='margin:0;background:#fff'>\
                 <div style='overflow:hidden;border-radius:40px;width:80px;height:80px'>\
                 <div style='width:80px;height:80px;background:#ff0000'></div>\
@@ -422,7 +422,7 @@ fn report_scrolled_frame_cost() {
 
     // Measured with temporary counters at the cull site: 17 elements painted,
     // 297 culled. Culling is healthy, so this number is not off-screen content
-    // being drawn — it is the CPU rasteriser, which is why the paint figure here
+    // being drawn; it is the CPU rasteriser, which is why the paint figure here
     // is only ever a relative signal.
     println!(
         "\nscrolled to the bottom of 300 sections:\n  paint+encode {:.3}ms\n",

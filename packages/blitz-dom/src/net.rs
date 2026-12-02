@@ -372,7 +372,7 @@ impl NetHandler for ResourceHandler<NestedStylesheetHandler> {
         // reason the attach is: reading the sheet needs this lock, the document
         // thread writes it while styling, and an `AtomicRefCell` panics rather
         // than waiting. Doing it here left a read on a network worker racing a
-        // write on the document thread — the same defect one line further down,
+        // write on the document thread; the same defect one line further down,
         // and it would have panicked the same way.
         let import_rule = self.data.import_rule.clone();
         self.respond(resolved_url, Ok(Resource::ImportSheet(import_rule, sheet)))
@@ -1322,7 +1322,7 @@ mod tests {
     #[test]
     fn oblique_range_uses_min_angle() {
         // For a range, fontique's single-angle representation takes the
-        // lower bound — confirm `min` (not `max`) is what gets through.
+        // lower bound; confirm `min` (not `max`) is what gets through.
         assert_eq!(
             stylo_to_fontique_style(&oblique(10.0, 20.0)),
             Fq::Oblique(Some(10.0)),

@@ -278,7 +278,7 @@ impl CssBox {
     /// this also covers plain rectangles (radius 0) and ordinary rounded rectangles,
     /// not just circles. Such a border can be drawn as a single stroked
     /// `kurbo::RoundedRect` rather than the filled per-edge annulus in
-    /// `draw_border` — simpler and faster, since it avoids building and filling a
+    /// `draw_border`; simpler and faster, since it avoids building and filling a
     /// separate path per edge. (`draw_border` additionally requires uniform border
     /// width/color and each radius to be 0 or ≥ the border width for the stroke to
     /// reproduce the CSS shape exactly.)

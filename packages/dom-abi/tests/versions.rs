@@ -1,7 +1,7 @@
 //! The three version constants exist, and they are independent.
 //!
 //! Existence is easy to assert and is not the interesting half. Independence is
-//! a property of how the code is written — the moment one module consults
+//! a property of how the code is written; the moment one module consults
 //! another's version constant, a bump to either starts meaning something about
 //! both, and the reason there are three constants rather than one evaporates.
 //!

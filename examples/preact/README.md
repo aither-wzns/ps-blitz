@@ -8,6 +8,6 @@ and it runs directly.
 
 ## Layout
 
-- `index.html` — the app (markup, styles, and logic using Preact's `h`/hooks).
-- `vendor/` — an unmodified copy of the Preact library (UMD builds, v10.29.4),
+- `index.html`; the app (markup, styles, and logic using Preact's `h`/hooks).
+- `vendor/`; an unmodified copy of the Preact library (UMD builds, v10.29.4),
   loaded via plain `<script>` tags. No bundler or transpiler required.

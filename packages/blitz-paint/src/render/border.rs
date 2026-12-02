@@ -152,7 +152,7 @@ impl ElementCx<'_, '_> {
         let current_color = style.clone_color();
 
         // Fast path: a uniform-width, single-color solid border whose corners are
-        // all circular arcs (equal x and y radius — sharp rectangles, ordinary
+        // all circular arcs (equal x and y radius; sharp rectangles, ordinary
         // rounded rectangles and circles all qualify) can be drawn as a single
         // stroke along its center-line instead of a fill per edge. Besides being
         // faster, this works around Vello seam artifacts at the quarter-arc joins
@@ -194,7 +194,7 @@ impl ElementCx<'_, '_> {
                     // sharp or its radius is at least the border width (outer radius
                     // `r`, inner radius `r - width`, concentric). For 0 < r < width CSS
                     // draws a rounded outer edge against a sharp inner corner, which a
-                    // stroke can't represent — leave those to the per-edge fill.
+                    // stroke can't represent; leave those to the per-edge fill.
                     let is_exact = |r: Vec2| r.x == 0.0 || r.x >= width;
                     let stroke_is_exact = is_exact(radii.top_left)
                         && is_exact(radii.top_right)

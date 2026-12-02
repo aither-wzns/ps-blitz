@@ -397,7 +397,7 @@ impl BaseDocument {
             // The offenders are read, and the message built, only when a sink
             // is configured: the counters are cheap to keep and expensive to
             // describe, and this feature now travels with a shipped binary.
-            // Draining, though, is unconditional — `layout_counters::last()` is
+            // Draining, though, is unconditional; `layout_counters::last()` is
             // what the benchmarks read, and counts that are never taken keep
             // accumulating across resolves.
             let describe = timer.is_logging();
@@ -492,9 +492,9 @@ impl BaseDocument {
         //
         // Glyph runs are not nodes, so a `white-space: nowrap` line wider than
         // its box left `scrollable_overflow` exactly equal to that box. Paint
-        // skips its clip layer when the overflow rect fits the border box —
+        // skips its clip layer when the overflow rect fits the border box;
         // most `overflow-hidden` wrappers really do clip nothing, and a layer
-        // is the most expensive thing in a frame — so the one case that needed
+        // is the most expensive thing in a frame; so the one case that needed
         // the clip was the one case that reported it was unnecessary. A
         // truncated tab title painted straight through the close button beside
         // it, a branch name through the chip after it, and a transcript line
@@ -727,7 +727,7 @@ impl BaseDocument {
     /// absolutely positioned node resolves its insets against its containing
     /// block, which for a fixed node must be the viewport. Laid out in place it
     /// would instead resolve against the nearest positioned ancestor, so both its
-    /// offset and — when opposite insets are set — its size come out wrong.
+    /// offset and; when opposite insets are set; its size come out wrong.
     ///
     /// Reparenting them onto the root element takes the positioned ancestor out
     /// of the picture. This runs after `resolve_layout_children` and before
@@ -1167,7 +1167,7 @@ impl BaseDocument {
     /// Give each held fixed layer the offset that cancels its hoist.
     ///
     /// Paint draws a hoisted child at its stacking context root's origin, plus
-    /// the recorded offset, plus the node's own layout location — and that
+    /// the recorded offset, plus the node's own layout location; and that
     /// location is relative to the root element, because the hoist made the
     /// root its layout parent. So the offset has to carry the difference
     /// between the two origins, or a background mounted with `inset: 0` lands

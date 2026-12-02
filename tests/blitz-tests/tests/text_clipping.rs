@@ -3,8 +3,8 @@
 //! Two reports of overlapping text, both on a long string next to something
 //! else: a branch name `fix/pr-relaunch-corruption` running into the chip
 //! beside it, and a transcript line running under a status readout. Both are
-//! styled the way the application truncates — `overflow: hidden` with
-//! `text-overflow: ellipsis` and `white-space: nowrap` — so the question is
+//! styled the way the application truncates; `overflow: hidden` with
+//! `text-overflow: ellipsis` and `white-space: nowrap`; so the question is
 //! whether the clip is applied to the glyphs at all.
 //!
 //!   cargo test --release -p blitz-tests --test text_clipping -- --nocapture

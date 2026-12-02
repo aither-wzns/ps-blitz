@@ -24,9 +24,9 @@ Usually requires installing Python. We recommend installing using https://docs.a
 To **build** Blitz you need a C toolchain plus a few dependencies:
 
  * `pkg-config` and a C compiler (`build-essential`)
- * `python3` — used to generate code while building `stylo`
- * `libssl-dev` (OpenSSL) — required by `reqwest` via `blitz-net`
- * `libfontconfig-dev` (fontconfig) — required by `parley`/`fontique` for system-font enumeration
+ * `python3`; used to generate code while building `stylo`
+ * `libssl-dev` (OpenSSL); required by `reqwest` via `blitz-net`
+ * `libfontconfig-dev` (fontconfig); required by `parley`/`fontique` for system-font enumeration
 
 For example on Ubuntu:
 

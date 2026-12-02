@@ -2,7 +2,7 @@
 //!
 //! Two reports of text drawn on top of other text, both on elements whose
 //! content changes in place: a live cost readout, and a truncated branch name.
-//! The suspicion is a stale inline layout — the shaped glyphs of the old text
+//! The suspicion is a stale inline layout; the shaped glyphs of the old text
 //! still being painted under the new ones.
 //!
 //! The second case is the one this change made possible: text that is replaced

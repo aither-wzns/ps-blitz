@@ -9,8 +9,8 @@
 //! imports, because the host declares those to its wasm runtime and the guest
 //! declares them in an `extern` block, and a shared signature type would be a
 //! third declaration that neither side actually uses. What is shared is the
-//! vocabulary: the id types, the status codes, and the two protocols — reads
-//! and string tiers — that a caller can get wrong silently.
+//! vocabulary: the id types, the status codes, and the two protocols; reads
+//! and string tiers; that a caller can get wrong silently.
 
 use serde::{Deserialize, Serialize};
 
@@ -35,8 +35,8 @@ pub const HOST_ABI_VERSION: u32 = 1;
 /// counting up from zero, including nodes belonging to a page it was never
 /// given.
 ///
-/// So a forged handle is not an escalation. It is either out of range — which
-/// is [`Status::ERR_BAD_HANDLE`] — or it names a node this guest already holds
+/// So a forged handle is not an escalation. It is either out of range; which
+/// is [`Status::ERR_BAD_HANDLE`]; or it names a node this guest already holds
 /// a handle for, and there is nothing there it could not already reach.
 ///
 /// **A forged handle is an error return, never a trap.** A trap tears down the
@@ -76,7 +76,7 @@ impl Handle {
 /// Applied to anything the data produces, the same property is an unbounded
 /// leak: interning per-frame text, or a row's key, or a value from a picker,
 /// adds entries the host can never reclaim. The guest binding cannot catch this
-/// and neither can this type — an `Atom` obtained from a data-derived string is
+/// and neither can this type; an `Atom` obtained from a data-derived string is
 /// perfectly well-formed. The alternative is always the copied tier; see
 /// [`Tier`].
 ///
@@ -92,8 +92,8 @@ pub struct Atom(pub u32);
 ///
 /// A separate namespace from [`Handle`] on purpose: a listener id indexes the
 /// listener table and a handle indexes the node table, and a guest that passes
-/// one where the other belongs should be told which one it got wrong — see
-/// [`Status::ERR_BAD_LISTENER`] — rather than hitting an unrelated node.
+/// one where the other belongs should be told which one it got wrong; see
+/// [`Status::ERR_BAD_LISTENER`]; rather than hitting an unrelated node.
 ///
 /// Never reused, for the same reason handles are not: a stale id must be an
 /// error rather than a silent hit on whatever took its place.
@@ -113,14 +113,14 @@ pub struct ListenerId(pub u32);
 ///
 /// - **Not the key.** A key is a type, not a value: `map_array` requires
 ///   `K: Eq + Hash` and nothing more, so there is frequently no string to send.
-///   It never leaves the guest and is never stored — it is recomputed from the
+///   It never leaves the guest and is never stored; it is recomputed from the
 ///   item on every pass, dropped into a `HashMap<K, isize>` for the duration of
 ///   that pass, and discarded. Sending it would mean the whole list's keys
 ///   crossing on every pass.
 /// - **Not a hash of the key.** `map.rs` resolves collisions with full `Eq`
 ///   inside that `HashMap`. A host reconciling on a hash has strictly less
 ///   fidelity than the guest, so a colliding pair would fuse two distinct rows
-///   into one — silently, and only under collision.
+///   into one; silently, and only under collision.
 /// - **Not an [`Atom`].** Atoms are never released and row keys come from the
 ///   data. A list that scrolls a million rows past would add a million entries
 ///   the interner can never free. A row id needs a free list; an atom is
@@ -140,7 +140,7 @@ pub struct ListenerId(pub u32);
 /// Reconciling on a row id removes the requirement instead of documenting it.
 /// Exactly one row exists per id, so the host's side is a lookup with no
 /// ambiguity left in it, and the algorithm that resolved the ambiguity is the
-/// one in `map.rs` — which is the one with the tests. Two rows sharing a key
+/// one in `map.rs`; which is the one with the tests. Two rows sharing a key
 /// are two scopes, so they are two ids: the guest disambiguated them with full
 /// `Eq` before anything crossed.
 ///
@@ -150,8 +150,8 @@ pub struct ListenerId(pub u32);
 /// `map.rs` follows upstream's staged-commit discipline: rows are created into
 /// temporaries and removals are deferred, so the exiting rows are disposed
 /// *after* the pass's new rows exist. A host that assumed disposal-then-create
-/// — by asserting an id is free before issuing it, or by reusing a slot on
-/// drop — would fail on exactly the reorderings this design exists to handle.
+///; by asserting an id is free before issuing it, or by reusing a slot on
+/// drop; would fail on exactly the reorderings this design exists to handle.
 ///
 /// [`For`]: crate::template::For
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -211,8 +211,8 @@ impl Status {
     /// Deliberately one code rather than one per variant. A guest cannot act
     /// differently on a tree-invariant violation than on a missing node, and a
     /// stable ABI is worth more than a taxonomy nobody branches on. The detail
-    /// is not discarded — the host keeps the rendered error where a failing
-    /// test can read it — it just is not in the return value.
+    /// is not discarded; the host keeps the rendered error where a failing
+    /// test can read it; it just is not in the return value.
     pub const ERR_DOM: Status = Status(-5);
 
     /// The handle table is full: more than [`MAX_ID`] handles have been issued.
@@ -234,8 +234,8 @@ impl Status {
     /// `getAttribute` returns `null` for an absent attribute, and `null` is not
     /// the same as present-and-empty: a guest that cannot tell them apart
     /// cannot implement `hasAttribute` on top of a read. So a reader needs
-    /// three outcomes from one `i32` — a length, "not there", and a genuine
-    /// failure — and this is the third.
+    /// three outcomes from one `i32`; a length, "not there", and a genuine
+    /// failure; and this is the third.
     ///
     /// Both alternatives were worse. Calling `has_attribute` first doubles the
     /// crossings of the very operation being measured, for a reason that has
@@ -260,7 +260,7 @@ impl Status {
         self.0
     }
 
-    /// Whether this is a failure — negative, and not [`Status::ABSENT`].
+    /// Whether this is a failure; negative, and not [`Status::ABSENT`].
     ///
     /// The whole reason this is a method rather than `status < 0` written at
     /// each call site is that `status < 0` is wrong at exactly one of them, and
@@ -340,17 +340,17 @@ pub fn bytes_crossed(tier: Tier, len: u32, n: u32) -> u32 {
 /// byte length, whether or not it fit**, and writes the bytes only if they fit.
 /// This is `snprintf`'s convention.
 ///
-/// - `len <= cap` — the bytes are at `out_ptr` and `len` of them are valid.
-/// - `len > cap` — **nothing was written.** The guest resizes to `len` and
+/// - `len <= cap`; the bytes are at `out_ptr` and `len` of them are valid.
+/// - `len > cap`; **nothing was written.** The guest resizes to `len` and
 ///   calls again; the second call is sized from the host's own answer, so it
 ///   cannot come back short.
-/// - `cap == 0` — legal, and is how a guest asks for a length with nowhere to
+/// - `cap == 0`; legal, and is how a guest asks for a length with nowhere to
 ///   put the value.
 ///
 /// **The failure mode is cost, not corruption.** A value longer than the buffer
 /// costs a second crossing and a second host-side allocation of the whole
-/// value; the guest sees the same bytes either way. Nothing is ever truncated —
-/// half a UTF-8 string is not a string — and nothing is ever stale, because the
+/// value; the guest sees the same bytes either way. Nothing is ever truncated;
+/// half a UTF-8 string is not a string; and nothing is ever stale, because the
 /// value is produced fresh on the call that delivers it.
 ///
 /// # The two mechanisms this is not
@@ -379,7 +379,7 @@ pub struct OutBuffer {
 ///
 /// The classification is here rather than at each call site because it is three
 /// cases that look like two, and the case that gets dropped is
-/// [`Self::TooSmall`] — which succeeds on every short value and fails only on
+/// [`Self::TooSmall`]; which succeeds on every short value and fails only on
 /// the long one that arrives in production.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ReadOutcome {

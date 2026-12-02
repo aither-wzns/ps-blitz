@@ -3,7 +3,7 @@
 //! The paint-list guard in `hidden_pane_hoisting` asserts on the data
 //! structure; this asserts on the pixels, which is the thing the user actually
 //! reported. A retained tab's raised children were painted over the tab in
-//! front — one ghost chevron per open tab, and whole stale panels — because a
+//! front; one ghost chevron per open tab, and whole stale panels; because a
 //! z-raised child is hoisted into an ancestor's stacking context and painted
 //! from there, never passing the `display: none` check paint makes at the pane.
 //!

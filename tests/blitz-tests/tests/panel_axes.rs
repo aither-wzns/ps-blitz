@@ -10,7 +10,7 @@
 //! The debug driver's `getComputedStyle` returns only a handful of properties,
 //! and neither of these is among them, so the only honest check is pixels.
 //! Each axis is asserted twice: at its default it must paint nothing, and when
-//! moved it must paint — otherwise a slider that writes a token but changes no
+//! moved it must paint; otherwise a slider that writes a token but changes no
 //! frame reads as working while doing nothing.
 
 use anyrender::render_to_buffer;
@@ -103,7 +103,7 @@ fn the_border_axis_paints_only_when_raised() {
 /// The shadow falls below the panel: `0 8px 32px` puts it under the bottom edge.
 #[test]
 fn the_depth_axis_paints_only_when_raised() {
-    // Default is 0 alpha — the page stays white below the panel.
+    // Default is 0 alpha; the page stays white below the panel.
     let mut off = panel("16%", "0");
     let below = pixel_at(&mut off, 100, 152);
     assert_eq!(

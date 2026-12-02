@@ -267,7 +267,7 @@ impl<Rend: WindowRenderer> View<Rend> {
             size = requested.to_physical(scale as f64);
         }
         // On wasm, when the embedder didn't call `with_surface_size`, winit-web's
-        // initial `surface_size()` is 0×0 — its ResizeObserver hasn't fired yet.
+        // initial `surface_size()` is 0×0; its ResizeObserver hasn't fired yet.
         // Resuming the renderer at 0×0 trips a wgpu swapchain-size-0 error, so
         // seed from the canvas element's CSS layout box (host-stylesheet result).
         #[cfg(target_arch = "wasm32")]
@@ -400,7 +400,7 @@ impl<Rend: WindowRenderer> View<Rend> {
 
 impl<Rend: WindowRenderer> View<Rend> {
     /// Start resuming the renderer. Dispatches [`BlitzShellEvent::ResumeReady`]
-    /// when initialization completes — synchronously on native, asynchronously
+    /// when initialization completes; synchronously on native, asynchronously
     /// on wasm32. The embedder must call [`complete_resume`](Self::complete_resume)
     /// in response.
     pub fn resume(&mut self) {
@@ -438,9 +438,9 @@ impl<Rend: WindowRenderer> View<Rend> {
         let (width, height) = inner.viewport().window_size;
         let scale = inner.viewport().scale_f64();
         // Device pixels: `paint_scene`'s initial_x/initial_y are the document's
-        // origin in the scene, and everything downstream of them — the viewport
+        // origin in the scene, and everything downstream of them; the viewport
         // cull, the root element's translate, and `draw_sub_document` for an
-        // embedded document — is already scaled. Passing the logical value here
+        // embedded document; is already scaled. Passing the logical value here
         // halved the offset on a HiDPI display.
         let insets = self.safe_area_insets;
 
@@ -586,9 +586,9 @@ impl<Rend: WindowRenderer> View<Rend> {
         let is_animating = animation_pacing != blitz_dom::AnimationPacing::Idle;
         let is_blocked = inner.has_pending_critical_resources();
         // Device pixels: `paint_scene`'s initial_x/initial_y are the document's
-        // origin in the scene, and everything downstream of them — the viewport
+        // origin in the scene, and everything downstream of them; the viewport
         // cull, the root element's translate, and `draw_sub_document` for an
-        // embedded document — is already scaled. Passing the logical value here
+        // embedded document; is already scaled. Passing the logical value here
         // halved the offset on a HiDPI display.
         let insets = self.safe_area_insets;
 
@@ -779,7 +779,7 @@ impl<Rend: WindowRenderer> View<Rend> {
         let debounce = std::time::Duration::from_millis(Self::RESIZE_DEBOUNCE_MS as u64);
         let elapsed = web_time::Instant::now().saturating_duration_since(last);
         if elapsed < debounce {
-            // Motion ongoing — wait out the rest of the window before re-checking.
+            // Motion ongoing; wait out the rest of the window before re-checking.
             let remaining_ms = (debounce - elapsed).as_millis() as u32;
             self.schedule_resize_settle_check(remaining_ms);
             return;

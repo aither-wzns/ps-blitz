@@ -76,7 +76,7 @@ impl Node {
 
     /// Whether the node shows an overlay scrollbar in the given axis:
     /// always for `overflow: scroll`, only when the content overflows for
-    /// `overflow: auto`, never otherwise — and never when
+    /// `overflow: auto`, never otherwise; and never when
     /// `scrollbar-width: none`.
     pub fn wants_scrollbar(&self, axis: AbsoluteAxis) -> bool {
         use style::values::computed::Overflow;

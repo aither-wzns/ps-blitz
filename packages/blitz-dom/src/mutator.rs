@@ -415,7 +415,7 @@ impl DocumentMutator<'_> {
     /// jQuery builds one during initialisation, so without this the library
     /// throws before it defines `jQuery` and every page depending on it loses
     /// its scripting. Eight sites in a hundred-site corpus failed that way, and
-    /// they reported it as `jQuery is not defined` — the missing method itself
+    /// they reported it as `jQuery is not defined`; the missing method itself
     /// says only `not a callable function`, which names nothing.
     pub fn create_document_fragment(&mut self) -> NodeId {
         self.doc.create_node(NodeData::DocumentFragment)
@@ -3198,7 +3198,7 @@ mod test {
 
         // Restyled through inheritance, not directly: the chip's own mutation
         // damage would force a rebuild and hide the hazard. Recolouring the
-        // parent recomputes the child's values — a new arc — while the child's
+        // parent recomputes the child's values; a new arc; while the child's
         // own damage stays repaint-only, which is exactly the gap the gate left
         // open.
         {

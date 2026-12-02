@@ -1,7 +1,7 @@
 //! The template format: what a compiler writes and a runtime reads.
 //!
 //! A template is a tree of [`Node`]s with holes in it. The holes are
-//! [`BindingId`]s, and that is *all* they are — the format describes the shape
+//! [`BindingId`]s, and that is *all* they are; the format describes the shape
 //! of a document and says nothing whatever about how any value in it is
 //! produced.
 //!
@@ -74,8 +74,8 @@ pub const TEMPLATE_FORMAT_VERSION: u32 = 1;
 ///
 /// # What is not in it
 ///
-/// There is no string table. Names in a template are carried as [`Atom`]s —
-/// the strings themselves — rather than as indices into a table the template
+/// There is no string table. Names in a template are carried as [`Atom`]s;
+/// the strings themselves; rather than as indices into a table the template
 /// ships with. A template can arrive from a CDN and be handed to a host whose
 /// interner it has never seen, so the numeric [`crate::host::Atom`] ids cannot
 /// be baked in; they are issued when the template is loaded. Dropping the
@@ -180,8 +180,8 @@ impl std::fmt::Display for Atom {
 /// **Templates ship separately from their guests.** A template is cached, put
 /// on a CDN, embedded in a `pathscale.templates` section built at a different
 /// time from the guest that reads it. If a binding were "the third hole in
-/// document order", then inserting a static `<span>` above it — a change that
-/// cannot affect behaviour — would renumber it, and a guest compiled against
+/// document order", then inserting a static `<span>` above it; a change that
+/// cannot affect behaviour; would renumber it, and a guest compiled against
 /// the old numbering would write the wrong value to the wrong hole with no
 /// error anywhere.
 ///
@@ -240,7 +240,7 @@ pub enum BindingKind {
 /// # Rule 3
 ///
 /// Variants may be added. No variant may change position in a way that changes
-/// what an existing tag means — see [`canonical`] for the tags, and
+/// what an existing tag means; see [`canonical`] for the tags, and
 /// [`TEMPLATE_FORMAT_VERSION`] for the rest of the rule.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Node {
@@ -251,7 +251,7 @@ pub enum Node {
     ///
     /// Static, but **not** an [`Atom`]: it is content rather than a name, so
     /// interning it would put page copy in a table that is never released. It
-    /// crosses in the copied tier like any other text. See [`Atom`], rule 4 —
+    /// crosses in the copied tier like any other text. See [`Atom`], rule 4;
     /// the rule is about where a string comes from, not about when it is known.
     Literal(String),
 
@@ -361,7 +361,7 @@ pub enum AttrValue {
     /// It is here because the alternative is worse in a specific way: without
     /// it, a variant class has to be computed by the guest and pushed through a
     /// [`Self::Bind`] on every change, which turns a closed compile-time set of
-    /// class strings into per-frame string traffic — the exact thing rule 4 and
+    /// class strings into per-frame string traffic; the exact thing rule 4 and
     /// the two-tier string design exist to avoid. The values stay atoms and the
     /// boundary stays free.
     ///
@@ -382,15 +382,15 @@ pub enum AttrValue {
 /// One inline style declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StyleDecl {
-    /// The property name — `display`, `grid-template-columns`. A closed
+    /// The property name; `display`, `grid-template-columns`. A closed
     /// vocabulary by construction: CSS has a finite list.
     pub property: Atom,
 
     /// The value.
     ///
     /// [`AttrValue::Static`] is right for a value from a fixed set (`flex`,
-    /// `1px`). A value computed per frame — an interpolated width, a colour
-    /// from a picker — must be [`AttrValue::Bind`]. Putting it in a
+    /// `1px`). A value computed per frame; an interpolated width, a colour
+    /// from a picker; must be [`AttrValue::Bind`]. Putting it in a
     /// `Static` would intern data. See [`Atom`], rule 4.
     pub value: AttrValue,
 }
@@ -398,7 +398,7 @@ pub struct StyleDecl {
 /// An event listener registered by the template.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EventListener {
-    /// The event name — `click`, `input`. Closed vocabulary.
+    /// The event name; `click`, `input`. Closed vocabulary.
     pub event: Atom,
 
     /// The handler. Kind [`BindingKind::Handler`].
@@ -420,7 +420,7 @@ pub struct EventListener {
 ///
 /// Dispatch is deferred. The host records which listeners matched during
 /// propagation, finishes propagating, releases the document, and only then
-/// calls the guest — because calling the guest mid-propagation would mean
+/// calls the guest; because calling the guest mid-propagation would mean
 /// holding a document borrow across a call into guest code, and the guest's
 /// first act on a click is to mutate the DOM. See `blitz-wasm`'s ABI.md,
 /// "Events: deferred dispatch".
@@ -442,7 +442,7 @@ pub struct EventListener {
 /// written by an older compiler parses. The cost is the one stated at
 /// [`TEMPLATE_FORMAT_VERSION`]: **an older reader silently ignores a flag it
 /// does not know.** So a flag added here may never be load-bearing for
-/// correctness — `stop_propagation` being ignored produces a wrong-looking UI,
+/// correctness; `stop_propagation` being ignored produces a wrong-looking UI,
 /// which is recoverable. Anything whose absence would be unsafe is not a flag.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -453,8 +453,8 @@ pub struct EventFlags {
 
 /// Conditional content.
 ///
-/// There is no `otherwise` branch. Adding one later is additive — a
-/// `#[serde(default)]` field — and adding it now would be guessing at
+/// There is no `otherwise` branch. Adding one later is additive; a
+/// `#[serde(default)]` field; and adding it now would be guessing at
 /// semantics (does the fallback share the then-branch's scope? does it run its
 /// own effects?) with no caller to check the guess against.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -476,8 +476,8 @@ pub struct Show {
 ///
 /// `For` carries the list and the body and nothing about row identity. The
 /// identity that crosses the boundary is a [`crate::host::RowId`] the guest
-/// issues per live row scope. The full argument — why not the key, why not a
-/// hash of it, why not an atom — is on that type, because that is the type it
+/// issues per live row scope. The full argument; why not the key, why not a
+/// hash of it, why not an atom; is on that type, because that is the type it
 /// is about.
 ///
 /// The part that belongs here is what it means for the *format*: **there is no
@@ -485,7 +485,7 @@ pub struct Show {
 /// feature.** A key in the template says "reconcile by this", which says the
 /// host reconciles, which says two independent reconciliations have to agree.
 /// They agree only if they run the same algorithm down to duplicate handling
-/// and removal order — and `SolidRS`'s `map.rs` permits duplicate keys and
+/// and removal order; and `SolidRS`'s `map.rs` permits duplicate keys and
 /// chains them through `new_indices_next`. Reconciling on a row id removes that
 /// requirement instead of documenting it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -539,7 +539,7 @@ pub struct Prop {
     pub name: Atom,
 
     /// The value. The same three shapes as an attribute, and
-    /// [`AttrValue::Variant`] means the same thing here — a component that
+    /// [`AttrValue::Variant`] means the same thing here; a component that
     /// takes a class list gets one composed the same way.
     pub value: AttrValue,
 }
@@ -568,8 +568,8 @@ pub const HASH_HEX_LEN: usize = 64;
 /// # This type does not compute hashes
 ///
 /// It cannot: a hash function is a dependency, and this crate has one
-/// dependency. So it carries the value and validates its *shape* — prefix,
-/// length, lowercase hex — and the definition of what to hash lives in
+/// dependency. So it carries the value and validates its *shape*; prefix,
+/// length, lowercase hex; and the definition of what to hash lives in
 /// [`canonical`] where both sides can implement it identically. A
 /// `ContentHash` that parses is a well-formed hash of something. Whether it is
 /// the hash of the template carrying it is a thing the reader checks by
@@ -680,7 +680,7 @@ impl std::error::Error for ContentHashError {}
 ///
 /// **The hash is over the parsed structure, not over the encoded bytes.**
 ///
-/// The alternative — specify a canonical text form and hash that — was
+/// The alternative; specify a canonical text form and hash that; was
 /// rejected, and the reason is the thing that makes this decision necessary in
 /// the first place. A text encoding hashes differently for the same meaning
 /// depending on whitespace, on indentation, on how the emitter renders an empty
@@ -696,19 +696,19 @@ impl std::error::Error for ContentHashError {}
 ///
 /// Depth-first, in declaration order, into a byte stream:
 ///
-/// - **`u32`** — 4 bytes, little-endian.
-/// - **`bool`** — one byte, `0` or `1`.
-/// - **String** — the byte length as `u32`, then the UTF-8 bytes exactly as
+/// - **`u32`**; 4 bytes, little-endian.
+/// - **`bool`**; one byte, `0` or `1`.
+/// - **String**; the byte length as `u32`, then the UTF-8 bytes exactly as
 ///   authored. No case folding, no Unicode normalisation. Normalising would be
 ///   a second thing to get identical on two sides, and getting it wrong
 ///   produces a hash mismatch on text that looks the same, which is the worst
 ///   failure to debug.
-/// - **Sequence** — the element count as `u32`, then each element in order.
+/// - **Sequence**; the element count as `u32`, then each element in order.
 ///   Order is meaning here: sibling order is document order, attribute order is
 ///   author order, and listener order is fire order.
-/// - **Struct** — its fields in declaration order, with no tag and no field
+/// - **Struct**; its fields in declaration order, with no tag and no field
 ///   names.
-/// - **Enum** — its one-byte tag from this module, then the variant's fields in
+/// - **Enum**; its one-byte tag from this module, then the variant's fields in
 ///   declaration order.
 ///
 /// # What is excluded
@@ -718,7 +718,7 @@ impl std::error::Error for ContentHashError {}
 ///   they are debug names. Excluding them is what makes renaming free: a rename
 ///   does not invalidate a cache and does not break a [`Component`] reference.
 ///   It also means two templates differing only in their names collide in the
-///   cache, which is correct — they render identically.
+///   cache, which is correct; they render identically.
 ///
 /// Everything else is included, [`Template::version`] first.
 ///
@@ -728,7 +728,7 @@ impl std::error::Error for ContentHashError {}
 /// unused number; a removed variant's number is retired, not reused. Reordering
 /// the constants below would silently change the hash of every template that
 /// uses the affected variant, which invalidates caches rather than corrupting
-/// them — but it would also mean two compilers at different versions disagree
+/// them; but it would also mean two compilers at different versions disagree
 /// about a component's identity, which corrupts resolution.
 pub mod canonical {
     /// [`Node::Element`](super::Node::Element).

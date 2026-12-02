@@ -59,7 +59,7 @@ impl AboutPage {
 
     #[allow(
         clippy::unwrap_used,
-        reason = "URL strings are static literals — Url::parse cannot fail"
+        reason = "URL strings are static literals; Url::parse cannot fail"
     )]
     pub fn parsed_url(self) -> Url {
         Url::parse(self.url_str()).unwrap()

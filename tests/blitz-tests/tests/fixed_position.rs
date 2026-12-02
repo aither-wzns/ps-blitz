@@ -2,7 +2,7 @@
 //!
 //! Taffy has no `Fixed` position, so `stylo_taffy` maps it to `Absolute`. Laid
 //! out in place, a fixed node resolved its insets against its nearest positioned
-//! ancestor, so its offset was wrong and — when opposite insets were both set —
+//! ancestor, so its offset was wrong and; when opposite insets were both set;
 //! so was its size. Fixed nodes are now reparented onto the root element.
 
 use blitz_dom::DocumentConfig;
@@ -79,7 +79,7 @@ fn opposite_insets_size_against_the_root_rather_than_the_ancestor() {
     let node = &doc.tree()[node_id];
     let position = node.absolute_position(0.0, 0.0);
 
-    // Was 200,150 sized 300x200 — the ancestor's box.
+    // Was 200,150 sized 300x200; the ancestor's box.
     assert_eq!((position.x, position.y), (0.0, 0.0));
     assert_eq!(node.final_layout().size.width, VIEWPORT.0 as f32);
 }

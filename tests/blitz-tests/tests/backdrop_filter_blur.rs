@@ -4,7 +4,7 @@
 //! (`layers.rs`, `render.rs`), which says the property is parsed and carried.
 //! It does not say pixels change. Glass support needs the answer before anyone
 //! plans around it, and the difference is a wiring job versus an implementation
-//! job — so this asks in pixels.
+//! job; so this asks in pixels.
 //!
 //! The fixture is a hard black/white edge with a panel over the boundary. Blur
 //! samples both sides, so a working implementation cannot leave either pixel
@@ -113,7 +113,7 @@ fn backdrop_filter_blur_mixes_both_sides_of_the_edge() {
 
     // Close to the seam on purpose. blur(12px) reaches roughly three standard
     // deviations, so a sample 40px away is legitimately still pure black and
-    // says nothing — an earlier version of this test read that as a failure.
+    // says nothing; an earlier version of this test read that as a failure.
     let dark_side = pixel_at(&mut doc, 95, 60);
     let light_side = pixel_at(&mut doc, 105, 60);
 

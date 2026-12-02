@@ -1,8 +1,8 @@
 //! Switching tabs: a hidden pane becomes visible, a visible one hides.
 //!
 //! This is the case the subtree skip is most likely to get wrong. A retained
-//! tab's subtree has no damage of its own — nothing in it changed, the tab was
-//! simply not on screen — so a walk gated on damage skips it, and if its taffy
+//! tab's subtree has no damage of its own; nothing in it changed, the tab was
+//! simply not on screen; so a walk gated on damage skips it, and if its taffy
 //! styles were never flushed it lays out from stale ones the moment it is
 //! shown.
 //!

@@ -43,7 +43,7 @@ impl DebugOptions {
     ///
     /// This is the deep-profiling switch alone. It was once ANDed with
     /// `inspection_and_agent_control`, on the reasoning that samples are only
-    /// useful while a plane exists to read them back — but the collectors also
+    /// useful while a plane exists to read them back; but the collectors also
     /// feed the frame log and phase timings, which need no socket, and the AND
     /// made the embedder's toggle silently inert with inspection off. Turning
     /// inspection off and on then lost the setting entirely.
@@ -258,7 +258,7 @@ mod tests {
     }
 
     /// Deep profiling answers for itself. It used to be ANDed with inspection,
-    /// which made the switch inert whenever the inspection plane was off — the
+    /// which made the switch inert whenever the inspection plane was off; the
     /// embedder's toggle appeared to do nothing, and the stored preference was
     /// then cleared to match, losing it.
     #[test]

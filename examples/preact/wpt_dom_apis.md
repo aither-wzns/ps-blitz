@@ -4,21 +4,21 @@ The test links four scripts: the inline `<script>`, `/resources/testharness.js`,
 `/resources/testharnessreport.js`, and
 `../grid-definition/support/testing-utils.js`. Pure ECMAScript built-ins (e.g.
 `Array`, `JSON`, `Object`, `Promise`) and testharness's own functions (e.g.
-`test()`, `assert_in_array()`) are excluded — only browser-provided APIs are
+`test()`, `assert_in_array()`) are excluded; only browser-provided APIs are
 listed.
 
 ## Inline script (`grid-flex-track-intrinsic-sizes-003.html`)
 
 - `document.getElementById()`
-- `element.style` (CSSOM `CSSStyleDeclaration`) — set via `style.gridColumn`,
+- `element.style` (CSSOM `CSSStyleDeclaration`); set via `style.gridColumn`,
   `style.gridRow`, `style.minWidth`, `style.minHeight`
 
 ## `testing-utils.js` (grid support script)
 
 - `document.getElementById()`
-- `window.getComputedStyle()` — and reading `.gridTemplateColumns`,
+- `window.getComputedStyle()`; and reading `.gridTemplateColumns`,
   `.gridTemplateRows`, `.gridTemplateAreas`
-- `element.style` (CSSOM) — set via `style.gridTemplateColumns`,
+- `element.style` (CSSOM); set via `style.gridTemplateColumns`,
   `style.gridTemplateRows`, `style.gridTemplateAreas`
 
 ## `testharnessreport.js`

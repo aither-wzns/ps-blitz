@@ -3,7 +3,7 @@
 //! Reported as "1st load is fucked": an assistant message rendered as a column
 //! of one or two words per line inside a full-width bubble, i.e. line-broken
 //! at a fraction of the width of the box it was painted in. A container laid
-//! out with a default taffy style behaves exactly like that — `Style::default()`
+//! out with a default taffy style behaves exactly like that; `Style::default()`
 //! is `flex-direction: row`, so a column of paragraphs becomes a row of narrow
 //! ones.
 //!

@@ -272,7 +272,7 @@ pub fn current_android_app() -> android_activity::AndroidApp {
 /// `arboard::Clipboard::new()` is not a cheap accessor. On macOS it takes a
 /// handle on the shared `NSPasteboard`, and on X11 it spawns a thread to serve
 /// selection requests for as long as the value lives. Building one per
-/// keystroke — which is what the copy and paste paths used to do — is wrong on
+/// keystroke; which is what the copy and paste paths used to do; is wrong on
 /// both platforms and wrong in two separate ways:
 ///
 ///  - **It fails intermittently.** Opening the pasteboard races every other
@@ -501,7 +501,7 @@ impl ShellProvider for BlitzShellProvider {
 /// worked or did nothing depending on what else held the pasteboard. The cause
 /// was `arboard::Clipboard::new().unwrap()` on every call, which opened a fresh
 /// connection per keystroke, panicked when it lost the race, and on X11 tore
-/// down the selection-owner thread as soon as the call returned — taking the
+/// down the selection-owner thread as soon as the call returned; taking the
 /// copied text with it.
 ///
 /// A headless test machine usually has no pasteboard at all, so asserting that
@@ -534,8 +534,8 @@ mod clipboard_tests {
     /// The unavailable case is constructed rather than waited for. A developer
     /// machine has a working pasteboard, so a test that merely calls the happy
     /// path passes just as well against the `.unwrap()` this replaced, and
-    /// proves nothing. Reproducing the shape — the open failed, so there is no
-    /// clipboard to run against — is what pins the behaviour on every machine.
+    /// proves nothing. Reproducing the shape; the open failed, so there is no
+    /// clipboard to run against; is what pins the behaviour on every machine.
     #[test]
     fn an_unavailable_clipboard_is_an_error_and_never_a_panic() {
         // The `None` arm of the cached cell: exactly what `get_or_init` stores

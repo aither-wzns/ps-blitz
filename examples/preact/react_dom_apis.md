@@ -6,17 +6,17 @@ property/attribute handling, and the event system), with a small amount in
 `react-dom` and `scheduler`.
 
 ## Global objects & entry points
-- `window` — `window.event`, `window.scrollX`/`scrollY`, `window.scrollTo`, `window.innerWidth`/`innerHeight`, `window.addEventListener`/`removeEventListener`, `window.clipboardData`, `window.Element.prototype.moveBefore` (feature detection)
-- `document` — `documentElement`, `head`, `body`, `activeElement`, `readyState`, `defaultView`, `documentMode` (legacy IE), `fonts.ready`, `__reactViewTransition` (custom marker)
+- `window`; `window.event`, `window.scrollX`/`scrollY`, `window.scrollTo`, `window.innerWidth`/`innerHeight`, `window.addEventListener`/`removeEventListener`, `window.clipboardData`, `window.Element.prototype.moveBefore` (feature detection)
+- `document`; `documentElement`, `head`, `body`, `activeElement`, `readyState`, `defaultView`, `documentMode` (legacy IE), `fonts.ready`, `__reactViewTransition` (custom marker)
 - `navigator`, `performance` (`performance.now()`), `matchMedia`, `getComputedStyle`, `CSS` (`CSS.escape`), `URL` (`createObjectURL`/`revokeObjectURL`)
 
 ## Document / node creation
 - `document.createElement`, `document.createElementNS`
 - `document.createTextNode`
-- `document.createComment` — comment/marker nodes
+- `document.createComment`; comment/marker nodes
 - `document.createDocumentFragment`
 - `document.createRange` (+ `Range.selectNodeContents`, `setStart`, `setEnd`)
-- `document.createEvent` + `Event.initEvent`/`initMouseEvent` — legacy synthetic dispatch
+- `document.createEvent` + `Event.initEvent`/`initMouseEvent`; legacy synthetic dispatch
 - `node.cloneNode`
 
 Namespaces used with `createElementNS` (`DOMNamespaces.js`):
@@ -27,7 +27,7 @@ Namespaces used with `createElementNS` (`DOMNamespaces.js`):
 ## Tree traversal & mutation (`Node`)
 - `parent.appendChild`, `insertBefore`, `removeChild`, `replaceChild`
 - `element.prepend`, `element.remove`
-- `element.moveBefore` — new state-preserving move API (feature detected)
+- `element.moveBefore`; new state-preserving move API (feature detected)
 - `node.contains`, `node.compareDocumentPosition` (+ `Node.DOCUMENT_POSITION_CONTAINED_BY`)
 - `node.getRootNode`
 - `node.hasChildNodes`
@@ -48,14 +48,14 @@ Namespaces used with `createElementNS` (`DOMNamespaces.js`):
 - `element.srcObject` (media elements), via `URL.createObjectURL`
 
 ## Text / HTML content
-- `setTextContent` — via `node.textContent` / `firstChild.nodeValue`
-- `setInnerHTML` — via `innerHTML` (Trusted Types–aware; see below)
+- `setTextContent`; via `node.textContent` / `firstChild.nodeValue`
+- `setInnerHTML`; via `innerHTML` (Trusted Types–aware; see below)
 
 ## Styles (`CSSStyleDeclaration`)
 - `element.style` (read)
-- `style.setProperty` — custom properties (`--*`) and general props
+- `style.setProperty`; custom properties (`--*`) and general props
 - `style.cssFloat`
-- `style[prop] = value` — individual style properties
+- `style[prop] = value`; individual style properties
 - `getComputedStyle`
 
 ## Focus / selection (inputs & contentEditable)
@@ -74,23 +74,23 @@ Namespaces used with `createElementNS` (`DOMNamespaces.js`):
 - `target.addEventListener`/`removeEventListener` with `{capture, passive, once}` (option support detected in `checkPassiveEvents`)
 - `element.dispatchEvent`
 - Legacy IE: `attachEvent`/`detachEvent`
-- `unstable_createEventHandle` — imperative event handle API
+- `unstable_createEventHandle`; imperative event handle API
 - On the native event: `preventDefault`, `stopPropagation`, `getModifierState`, `composedPath` (via `getEventTarget`); reads of `type`, `target`, `relatedTarget`, `currentTarget`, `keyCode`, `charCode`, `which`, `pointerId`, `clipboardData`, `dataTransfer`, `defaultPrevented`, `timeStamp`
-- Native event names (`DOMEventNames.js` / `DOMEventProperties.js`): the full standard set — `click`, `dblclick`, `input`, `change`, `submit`, `reset`, `focusin`/`focusout`, `keydown`/`keyup`/`keypress`, `mouse*`, `pointer*`, `touch*`, `drag*`/`drop`, `wheel`/`scroll`, `copy`/`cut`/`paste`, `compositionstart`/`update`/`end`, `animation*`, `transition*`, media events (`play`, `pause`, `ended`, `seeking`, `loadeddata`, …), `load`/`error`/`abort`, `toggle`, `beforetoggle`, `resize`, `select`, `selectionchange`, etc.
+- Native event names (`DOMEventNames.js` / `DOMEventProperties.js`): the full standard set; `click`, `dblclick`, `input`, `change`, `submit`, `reset`, `focusin`/`focusout`, `keydown`/`keyup`/`keypress`, `mouse*`, `pointer*`, `touch*`, `drag*`/`drop`, `wheel`/`scroll`, `copy`/`cut`/`paste`, `compositionstart`/`update`/`end`, `animation*`, `transition*`, media events (`play`, `pause`, `ended`, `seeking`, `loadeddata`, …), `load`/`error`/`abort`, `toggle`, `beforetoggle`, `resize`, `select`, `selectionchange`, etc.
 - Event constructors: `Event`, `CustomEvent`, `InputEvent`, `MouseEvent`, `KeyboardEvent`, `UIEvent` (constructed and used for interface detection)
 
 ## Observers, animations & scheduling
-- `MutationObserver` (`observe`, `disconnect`, `takeRecords`) — Fizz external runtime & instruction set
+- `MutationObserver` (`observe`, `disconnect`, `takeRecords`); Fizz external runtime & instruction set
 - `IntersectionObserver`, `ResizeObserver` (`observe`, `unobserve`, `disconnect`)
-- `element.animate`, `element.getAnimations`, `Animation` control (`cancel`, `pause`, `finished`, `getTiming`, `getKeyframes`) — View Transitions / gestures
-- `document.startViewTransition` — View Transitions API
+- `element.animate`, `element.getAnimations`, `Animation` control (`cancel`, `pause`, `finished`, `getTiming`, `getKeyframes`); View Transitions / gestures
+- `document.startViewTransition`; View Transitions API
 - `requestAnimationFrame`, `setTimeout`/`clearTimeout`
 
 ## Type checks / interfaces referenced
-`Node`, `Element`, `HTMLElement`, `SVGElement`, `HTMLIFrameElement` (`contentWindow`/`contentDocument`), `Document`, `DocumentFragment`, `Text`, `Comment`, `ShadowRoot`, `Selection`, `Range`, `Blob`, `AnimationTimeline`, `FormData` — via `instanceof`, `.prototype`, or `typeof` feature detection.
+`Node`, `Element`, `HTMLElement`, `SVGElement`, `HTMLIFrameElement` (`contentWindow`/`contentDocument`), `Document`, `DocumentFragment`, `Text`, `Comment`, `ShadowRoot`, `Selection`, `Range`, `Blob`, `AnimationTimeline`, `FormData`; via `instanceof`, `.prototype`, or `typeof` feature detection.
 
 ## Security integration
-- **Trusted Types** — when `enableTrustedTypesIntegration` is on, React passes `TrustedHTML`/`TrustedScriptURL` values straight through to `innerHTML` and URL-bearing attributes instead of stringifying them.
+- **Trusted Types**; when `enableTrustedTypesIntegration` is on, React passes `TrustedHTML`/`TrustedScriptURL` values straight through to `innerHTML` and URL-bearing attributes instead of stringifying them.
 
 ## `scheduler` package (bundled with react-dom)
 The cooperative scheduler uses host APIs for task yielding:

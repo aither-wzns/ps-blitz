@@ -58,8 +58,8 @@ pub(crate) fn draw_inline_backgrounds<'a>(
             let rect = Rect::new(x, y0, x + w, y1);
 
             // `border-radius` applies to an inline box's background too. Filling
-            // a plain rect made the application's inline code chips — styled
-            // `rounded-[5px] border bg-base-300` — render as hard-edged squares
+            // a plain rect made the application's inline code chips; styled
+            // `rounded-[5px] border bg-base-300`; render as hard-edged squares
             // sitting behind their text, which is what they were reported as.
             //
             // Resolved the same way `create_css_rect` does it for a block box:

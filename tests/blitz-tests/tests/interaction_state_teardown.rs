@@ -1,5 +1,5 @@
 //! When a node referenced by interaction state is removed, the usual teardown
-//! steps must still run (matching browser semantics — WebKit
+//! steps must still run (matching browser semantics; WebKit
 //! `hoveredElementDidDetach`/`elementInActiveChainDidDetach`, Blink
 //! `HoveredElementDetached`/`ActiveChainNodeDetached`):
 //!

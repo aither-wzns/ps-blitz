@@ -224,7 +224,7 @@ fn a_templates_section_round_trips() {
     assert_eq!(decoded, section);
 }
 
-/// Field order is load-bearing — it is the canonical traversal the content hash
+/// Field order is load-bearing; it is the canonical traversal the content hash
 /// is taken over, and `version` is first so that a reader hitting an unexpected
 /// shape can say which format it got. serde emits fields in declaration order,
 /// so inspecting the text is the way to check the declaration.

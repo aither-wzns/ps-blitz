@@ -13,7 +13,7 @@ cases, same edge-case behaviour, so that the upstream function body becomes
 `coerce args` + one call to this + `build result`. Every row marked
 **different** says why, and says what the reparenting diff has to add back.
 
-## Document — `document.rs`
+## Document; `document.rs`
 
 | Operation | Upstream | Facade | Semantics |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ cases, same edge-case behaviour, so that the upstream function body becomes
 | `head` | `document.rs:82` | `document::head` | identical |
 | `importNode` | `document.rs:136` | `document::import_node` | identical: still delegates to `clone_node`, for the same reason |
 
-## Node — `node.rs`
+## Node; `node.rs`
 
 | Operation | Upstream | Facade | Semantics |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ cases, same edge-case behaviour, so that the upstream function body becomes
 | `textContent =` | `node.rs:238` | `node::set_text_content` | identical, including detaching rather than dropping the previous children |
 | `compareDocumentPosition` | `node.rs:512` | `node::compare_document_position` | **different**: upstream's two `expect`s become `Err(TreeInvariant)`. A facade must not abort the process over document state. Same bit values otherwise |
 
-## Element — `element.rs`
+## Element; `element.rs`
 
 | Operation | Upstream | Facade | Semantics |
 | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ Therefore:
 `geometry::tests::the_read_does_not_flush_layout` asserts the facade really
 does not flush, so the obligation cannot quietly stop being real.
 
-## CharacterData — `node.rs`
+## CharacterData; `node.rs`
 
 Registered on the CharacterData prototype at `node.rs:87` as `data`, backed by
 the same functions as `Node.nodeValue`.
@@ -143,7 +143,7 @@ behaviour:
 covers the whole path: read, write, read back, clone, read the clone. The clone
 leg is the one that would have caught the original disagreement.
 
-## CSSStyleDeclaration — `style.rs`
+## CSSStyleDeclaration; `style.rs`
 
 Every one of these reads or writes the inline `style` attribute only; none
 consults computed style. That is upstream's limitation too, and it is why
@@ -198,7 +198,7 @@ One of the two has since been measured and addressed, and its entry says so
 rather than being quietly rewritten. A prediction that turned out right is worth
 more on the record than off it.
 
-### Readers allocate a `String` — and the buffer variants that do not
+### Readers allocate a `String`; and the buffer variants that do not
 
 **Status: measured, then fixed.** This entry is kept in full rather than
 deleted, because the number it predicted was taken and the prediction was
@@ -206,10 +206,10 @@ right.
 
 The owning readers allocate a `String` on the host, and a binding that wanted
 the bytes somewhere else then copies it there. That is two copies where one
-would do. It was recorded here as **a facade cost, not an ABI cost** — a
+would do. It was recorded here as **a facade cost, not an ABI cost**; a
 consequence of this crate's borrow discipline, which returns owned values so
 that no borrow survives a call and a runtime re-entering between operations
-cannot find a live one — with the note that the same handle ABI over a
+cannot find a live one; with the note that the same handle ABI over a
 write-into-buffer reader would pay one copy.
 
 `blitz-wasm` measured it: reading a 5-byte attribute cost 5 bytes across the
@@ -243,7 +243,7 @@ contiguous in the document, so the buffer variant is one `memcpy` and the
 `String` was pure overhead. `textContent` is a concatenation over a subtree that
 exists nowhere until something builds it, so the variant removes an
 *allocation*, not a copy, and pays for the "nothing is written unless it all
-fits" guarantee with a second traversal — one pass to measure, one to fill. A
+fits" guarantee with a second traversal; one pass to measure, one to fill. A
 caller that already knows the length skips the first with `text_content_len`.
 
 **`has_attribute` was the sharpest case and had no buffer at all.** It went
@@ -272,8 +272,8 @@ signature to a caller that does not exist yet.
 ## Out of scope, and why
 
 Events and event objects, selection, pointer capture, and focus and blur. Each
-needs a dispatch model — a listener registry keyed by guest callback, a
-propagation path, a notion of what a guest callable is — that belongs with the
+needs a dispatch model; a listener registry keyed by guest callback, a
+propagation path, a notion of what a guest callable is; that belongs with the
 runtime binding rather than with a facade over document state. `blitz-script`
 implements them in `dom/event.rs`, in `node.rs:638`–`801`, in `document.rs:155`
 (`getSelection`), and in `element.rs:149`–`190` and `element.rs:914`–`926`.
@@ -284,7 +284,7 @@ They are named as gaps in README.md.
 The obvious test for constraint 3 is running an operation through both
 implementations and comparing. It is not in this crate, because a
 dev-dependency on `blitz-script` puts Boa in this crate's dependency graph and
-`tests/no_boa.rs` would fail — the two requirements are in direct conflict.
+`tests/no_boa.rs` would fail; the two requirements are in direct conflict.
 
 The right home is `blitz-script`'s own test suite at the point of reparenting,
 where both sides are already present and the comparison is against behaviour

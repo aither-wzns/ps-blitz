@@ -1,7 +1,7 @@
 > **This fork is a collection.** On top of `DioxusLabs/blitz` `main` it carries: the
 > JavaScript engine from upstream's unmerged draft PR #491 (`blitz-script`), Pathscale's
-> own work on top of it (the DOM APIs real pages call — `ParentNode` insertion,
-> `getSelection`, `navigator.clipboard`, a real `CSSStyleDeclaration` — frame
+> own work on top of it (the DOM APIs real pages call; `ParentNode` insertion,
+> `getSelection`, `navigator.clipboard`, a real `CSSStyleDeclaration`; frame
 > diagnostics, textarea and placeholder handling, macOS input, pointer capture,
 > unzoomed box metrics), and upstream pull requests that have not landed (#549
 > `position: fixed`). We pull from upstream and push here; nothing goes back.
@@ -11,7 +11,7 @@
 > `ps-blitz-render`.
 >
 > **`ps-blitz-render`** is the sibling fork: `pathscale/master` plus 59 commits, so 74
-> behind `main` on the pre-SlotMap node tree. Nothing cherry-picks from it cleanly —
+> behind `main` on the pre-SlotMap node tree. Nothing cherry-picks from it cleanly;
 > every commit needs the `usize`→`NodeId` port. Seven are in; the textarea cluster and
 > the paint perf work are not.
 

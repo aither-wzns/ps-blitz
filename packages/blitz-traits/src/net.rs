@@ -39,7 +39,7 @@ pub trait NetProvider: Send + Sync + 'static {
 
     /// Whether this provider is a no-op (e.g. `DummyNetProvider`) that will never
     /// deliver resources. When true, callers must NOT register resources as
-    /// "pending critical" — doing so blocks painting forever, since the
+    /// "pending critical"; doing so blocks painting forever, since the
     /// completion callback never fires. Used by integrations that feed a
     /// pre-rendered DOM and perform no sub-fetches (e.g. aginxbrowser).
     fn is_noop(&self) -> bool {

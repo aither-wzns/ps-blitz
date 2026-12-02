@@ -8,7 +8,7 @@
 //! # The check happens before memory is shared
 //!
 //! **This is the ordering the module is shaped around.** Linking shares linear
-//! memory. After that point a version mismatch is not a missing symbol — it is
+//! memory. After that point a version mismatch is not a missing symbol; it is
 //! two allocators disagreeing about one heap, which surfaces as corruption
 //! somewhere unrelated, at a time unrelated, and with the host and the guest
 //! each holding a plausible account of what happened.
@@ -20,7 +20,7 @@
 //! function that takes `&Linkage` cannot be called by a caller that has not
 //! run the check, and there is no `Linkage::new`.
 //!
-//! That is a speed bump rather than a proof — a determined caller can run the
+//! That is a speed bump rather than a proof; a determined caller can run the
 //! check, discard the result and link anyway. The value is that skipping it
 //! stops being the path of least resistance, and starts being a line somebody
 //! has to write on purpose.
@@ -33,8 +33,8 @@ use crate::template::Template;
 ///
 /// **Independent of [`TEMPLATE_FORMAT_VERSION`] and [`HOST_ABI_VERSION`].**
 /// This covers how a module *declares* what it links against. The declaration
-/// format can change without the calling convention changing, and — more often
-/// — the calling convention changes while the declaration stays exactly as it
+/// format can change without the calling convention changing, and; more often
+///; the calling convention changes while the declaration stays exactly as it
 /// was, which is the case that would otherwise force every module to be
 /// rebuilt to say the same thing.
 ///
@@ -50,7 +50,7 @@ pub const TEMPLATES_SECTION: &str = "pathscale.templates";
 
 /// The prefix every import namespace carries.
 ///
-/// The full namespace is this plus the major version — `solidrs:1`. Encoding
+/// The full namespace is this plus the major version; `solidrs:1`. Encoding
 /// the major version in the namespace means an incompatible guest fails at
 /// **instantiation**, with a missing-import error naming `solidrs:2`, rather
 /// than linking successfully against a host that offers different semantics
@@ -67,7 +67,7 @@ pub fn import_namespace(major: u32) -> String {
 /// The major version an import namespace names, if it is one of ours.
 ///
 /// `None` for anything else, including a namespace with our prefix and a
-/// non-numeric tail — `solidrs:next` is not a version, and treating it as one
+/// non-numeric tail; `solidrs:next` is not a version, and treating it as one
 /// would mean guessing.
 pub fn parse_import_namespace(namespace: &str) -> Option<u32> {
     namespace
@@ -79,7 +79,7 @@ pub fn parse_import_namespace(namespace: &str) -> Option<u32> {
 /// The `pathscale.runtime` section: what the guest was built against.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RuntimeSection {
-    /// Which runtime — `solidrs`. Compared for equality, not parsed.
+    /// Which runtime; `solidrs`. Compared for equality, not parsed.
     pub name: String,
 
     /// The major version. Must match the host's exactly: a major version is
@@ -92,7 +92,7 @@ pub struct RuntimeSection {
     /// nothing added after 1.2 should link against a 1.2 host, and it is the
     /// module that knows which of those two numbers is true. Recording the
     /// build-time minor instead would reject working combinations, and the
-    /// pressure that creates — hosts pinning minors upward to stay linkable —
+    /// pressure that creates; hosts pinning minors upward to stay linkable;
     /// is how a minor version stops meaning anything.
     pub min_minor: u32,
 }
@@ -132,7 +132,7 @@ impl RuntimeSection {
 /// What a host offers.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct HostRuntime {
-    /// Which runtime this host implements — `solidrs`.
+    /// Which runtime this host implements; `solidrs`.
     pub name: String,
     /// The major version it implements.
     pub major: u32,
@@ -161,7 +161,7 @@ pub struct Linkage {
 }
 
 impl Linkage {
-    /// The import namespace both sides agreed on — `solidrs:1`.
+    /// The import namespace both sides agreed on; `solidrs:1`.
     pub fn import_namespace(&self) -> &str {
         &self.namespace
     }
@@ -229,7 +229,7 @@ impl std::error::Error for Mismatch {}
 
 /// The `pathscale.templates` section.
 ///
-/// Carries templates and nothing else — no format version of its own. Each
+/// Carries templates and nothing else; no format version of its own. Each
 /// [`Template`] states its own version, first, which is what makes a section
 /// holding templates at two versions readable rather than a contradiction. That
 /// is not a hypothetical: a migration writes new templates beside old ones, and

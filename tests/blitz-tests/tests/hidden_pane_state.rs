@@ -4,7 +4,7 @@
 //! (`clear_descendant_data`), which is right for Gecko, where that subtree has
 //! no frames. For an application that retains its tabs it means a revealed pane
 //! has no old style to diff against, so every node comes back fully damaged and
-//! the pane is reconstructed, re-shaped and laid out from nothing — on every
+//! the pane is reconstructed, re-shaped and laid out from nothing; on every
 //! switch, forever. `blitz-dom` overrides `clear_data` to keep the styles.
 //!
 //! This is the guard for that override. Without it `tab_switch_cost` still

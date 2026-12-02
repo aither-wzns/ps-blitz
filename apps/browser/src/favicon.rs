@@ -8,7 +8,7 @@ use crate::StdNetProvider;
 
 // Resolved favicon URLs that have been confirmed to fetch as image bytes.
 // Shared across all tabs so navigating around the same site doesn't refetch
-// favicon.ico repeatedly. Only positive results are cached — a transient
+// favicon.ico repeatedly. Only positive results are cached; a transient
 // probe failure (network blip, slow TLS handshake) must not poison the
 // entry for the rest of the process lifetime.
 static FAVICON_CACHE: LazyLock<RwLock<HashMap<Url, Url>>> =
@@ -101,7 +101,7 @@ mod tests {
 
     #[test]
     fn rejects_truncated_png_with_valid_header() {
-        // Valid PNG magic bytes but no IHDR — sniffing would accept this, decoding rejects it.
+        // Valid PNG magic bytes but no IHDR; sniffing would accept this, decoding rejects it.
         assert!(!is_decodable_image(b"\x89PNG\r\n\x1a\n"));
     }
 

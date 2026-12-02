@@ -1,4 +1,4 @@
-//! display:contents — children must lay out as if they were children of the
+//! display:contents; children must lay out as if they were children of the
 //! contents element's parent.
 
 use blitz_dom::DocumentConfig;

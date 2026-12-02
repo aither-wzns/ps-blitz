@@ -2009,8 +2009,8 @@ impl Node {
 
     /// [`hit`](Self::hit), also resolving the innermost overlay scrollbar
     /// thumb under the point into `scrollbar` during the same descent (so
-    /// thumb hit-testing shares the exact coordinate handling — transforms
-    /// included — of every other hit test).
+    /// thumb hit-testing shares the exact coordinate handling; transforms
+    /// included; of every other hit test).
     pub(crate) fn hit_inner(
         &self,
         x: f32,
@@ -2038,7 +2038,7 @@ impl Node {
         // This never needed saying while hiding a pane destroyed its boxes: a
         // hidden subtree had nothing to test against. It keeps its boxes now,
         // and their `final_layout` is whatever it was when the pane was last
-        // visible — full size, in place, over the tab in front. A retained tab
+        // visible; full size, in place, over the tab in front. A retained tab
         // measured 331 of its 370 elements still carrying live geometry after
         // being hidden, and every one of them was a click target.
         if matches!(self.style().display, taffy::Display::None) {

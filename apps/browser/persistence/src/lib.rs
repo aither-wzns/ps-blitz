@@ -7,7 +7,7 @@
 //! Every write path here is best-effort and may silently no-op:
 //!
 //! - On desktop, if `ProjectDirs::from` returns `None` or the data dir is
-//!   unwritable, the sqlite connection is in-memory only — the on-disk view
+//!   unwritable, the sqlite connection is in-memory only; the on-disk view
 //!   is empty across restarts but the in-process store still works.
 //! - On mobile (Android, iOS) the store always opens an in-memory connection;
 //!   history is in-process only and does not persist across launches.
@@ -21,7 +21,7 @@
 //! ## Threading
 //!
 //! All methods are synchronous and will block on sqlite I/O. The crate is
-//! runtime-agnostic — callers are responsible for keeping disk work off any
+//! runtime-agnostic; callers are responsible for keeping disk work off any
 //! latency-sensitive thread (e.g. by wrapping calls in `spawn_blocking`).
 
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -32,7 +32,7 @@ use rusqlite::{Connection, params};
 use rusqlite_migration::{M, Migrations};
 use url::Url;
 
-// Schema migrations. Append a new `M::up(...)` for every schema change —
+// Schema migrations. Append a new `M::up(...)` for every schema change;
 // never edit a previously-released entry, since the index in this list is
 // the version number that gets stamped into `PRAGMA user_version` on disk.
 fn migrations() -> Migrations<'static> {
@@ -112,7 +112,7 @@ impl HistoryStore {
     }
 
     // Run `f` under the connection mutex. Returns None if the lock is
-    // poisoned, in which case the caller silently degrades — history is
+    // poisoned, in which case the caller silently degrades; history is
     // best-effort, never load-bearing on the rest of the browser.
     fn with_conn<R>(&self, f: impl FnOnce(&Connection) -> R) -> Option<R> {
         self.conn.lock().ok().map(|c| f(&c))
@@ -138,7 +138,7 @@ impl HistoryStore {
     // Note the asymmetry vs. `BrowsingHistory::set_favicon_by_id`: in memory
     // we patch a single entry by id, but on disk we patch *every* still-NULL
     // row for that URL. This matters when the user navigates A → B → A
-    // before the first probe finishes — both A rows want the same icon,
+    // before the first probe finishes; both A rows want the same icon,
     // and the disk catches up everywhere on the next restart-load.
     //
     // The `favicon_url IS NULL` filter prevents a stale probe from
@@ -305,8 +305,8 @@ fn open_connection() -> Connection {
 
 // Tests target the inner SQL fns directly so a freshly migrated in-memory
 // connection can be passed in without standing up the full `HistoryStore`
-// wrapper. The behavior we care about — fold semantics, prune cap, NULL-only
-// patching — lives in the inner fns.
+// wrapper. The behavior we care about; fold semantics, prune cap, NULL-only
+// patching; lives in the inner fns.
 #[cfg(test)]
 mod tests {
     use std::time::{Duration, UNIX_EPOCH};

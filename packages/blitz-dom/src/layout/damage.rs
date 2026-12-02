@@ -41,7 +41,7 @@ pub(crate) const ALL_DAMAGE: RestyleDamage =
 /// that is quietly not flushed lays out from a stale taffy style, and the
 /// symptom is a pane of wrong geometry rather than a crash. One binary that
 /// can be run both ways settles "is it the skip?" in two launches instead of
-/// a rebuild, which is what it was worth the day tab switching felt wrong —
+/// a rebuild, which is what it was worth the day tab switching felt wrong;
 /// the answer then was no, and having the answer cheaply was the point.
 fn subtree_skip_enabled() -> bool {
     static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -821,8 +821,8 @@ impl BaseDocument {
             // and its whole subtree's, so an empty value here means nothing
             // under this node changed and last pass's taffy style is still
             // correct. Recomputing it anyway is what made a steady-state frame
-            // — one where the page is laid out and only an animation is
-            // running — cost a full `to_taffy_style` for every node in the
+            //; one where the page is laid out and only an animation is
+            // running; cost a full `to_taffy_style` for every node in the
             // document, thirty times a second.
             //
             // Only in incremental mode. Without it `propagate_damage_flags`
@@ -837,8 +837,8 @@ impl BaseDocument {
             // from the computed values rather than owning them: a `calc()`
             // reaches taffy as a raw pointer into the stylo
             // `CalcLengthPercentage` (see `stylo_taffy::convert`). A restyle
-            // that lands no relayout damage — a colour change, or one that
-            // computes to the same values — still replaces the primary
+            // that lands no relayout damage; a colour change, or one that
+            // computes to the same values; still replaces the primary
             // `ComputedValues`, and if that drops the last reference the cached
             // pointer is dangling. Layout then resolves freed memory, which is
             // a segfault when the page is unmapped and a nonsense calc node
@@ -945,7 +945,7 @@ impl BaseDocument {
         // A hidden subtree is not walked.
         //
         // Its taffy style is flushed above, which is what lets paint stop at
-        // this node — but only for children it reaches *through* this node. A
+        // this node; but only for children it reaches *through* this node. A
         // positioned child with a z-index is hoisted into an ancestor's
         // stacking context and painted from there, so it never passes this
         // node's display check at all. Walking a hidden subtree therefore

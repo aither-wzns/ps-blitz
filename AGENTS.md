@@ -1,4 +1,4 @@
-# Working agreement — ps-blitz
+# Working agreement; ps-blitz
 
 The operating contract for **any** coding agent working in this repository. Codex, Cursor
 and Gemini CLI read `AGENTS.md` natively; Claude Code loads it through the `@AGENTS.md`
