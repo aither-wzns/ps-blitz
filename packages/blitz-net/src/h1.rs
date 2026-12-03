@@ -201,6 +201,20 @@ impl H1Client {
         mut request: FetchRequest,
         mut initial_headers: Option<HeaderMap>,
     ) -> Result<FetchResponse, Error> {
+        use std::sync::atomic::{AtomicU64, Ordering};
+
+        static ENABLED: OnceLock<bool> = OnceLock::new();
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        let id = (request.url.scheme() == "http"
+            && *ENABLED.get_or_init(|| std::env::var_os("CHUZZ_HEADLESS_SCHED_TRACE").is_some()))
+        .then(|| NEXT.fetch_add(1, Ordering::Relaxed));
+        let trace = |phase: &'static str| {
+            if let Some(id) = id {
+                let thread = std::thread::current().id();
+                eprintln!("blitz-net: http1 id={id} thread={thread:?} phase={phase}");
+            }
+        };
+        trace("begin");
         validate_request(&request)?;
         for hop in 0..=MAX_REDIRECTS {
             if hop != 0 {
@@ -220,6 +234,7 @@ impl H1Client {
                 .check_url(&request.url)
                 .map_err(Error::Blocked)?;
             let key = Origin::from_url(&request.url)?;
+            trace("resolve");
             let addresses = tls::resolve_addresses(&key, &request.initiator).await?;
             let headers = match initial_headers.take() {
                 Some(headers) => headers,
@@ -247,7 +262,9 @@ impl H1Client {
                 http2::Route::Http1(opened) => opened,
             };
             let origin = self.pool.origin(key.clone());
+            trace("permit.wait");
             let mut lease = origin.acquire().await;
+            trace("permit.acquired");
             if lease.connection.is_none()
                 && let Some(transport) = opened
             {
@@ -256,6 +273,7 @@ impl H1Client {
             let mut reused = lease.connection.is_some();
             let wire = loop {
                 if lease.connection.is_none() {
+                    trace("connect");
                     let transport = tls::open(
                         &key,
                         &self.reactor.handle(),
@@ -269,7 +287,7 @@ impl H1Client {
                     .connection
                     .as_mut()
                     .expect("a connection was installed")
-                    .exchange(&request, &headers, &key)
+                    .exchange(&request, &headers, &key, &trace)
                     .await;
                 match result {
                     Err(Error::ClosedBeforeResponse | Error::Write(_))
@@ -289,10 +307,12 @@ impl H1Client {
             // Decoding happens while the permit is held. Cancellation or a
             // decoding error drops the socket rather than pooling it.
             let reusable = wire.reusable;
+            trace("decode");
             let outcome = self.after_response(&mut request, wire, hop, &key)?;
             lease.reusable = reusable;
             // Release this origin before acquiring the next hop's permit.
             drop(lease);
+            trace("permit.released");
             if let Some(response) = outcome {
                 return Ok(response);
             }
@@ -529,14 +549,17 @@ impl Connection {
         request: &FetchRequest,
         headers: &HeaderMap,
         origin: &Origin,
+        trace: &impl Fn(&'static str),
     ) -> Result<WireResponse, Error> {
         let close_after = has_token(&request.headers, "connection", "close")?;
         let encoded = encode_request(request, headers, origin, close_after)?;
+        trace("request.write");
         self.transport.write_all(&encoded).await?;
         if let Some(body) = &request.body {
             self.transport.write_all(body).await?;
         }
 
+        trace("response.head");
         let mut informational = 0;
         let head = loop {
             let head = self.read_head().await?;
@@ -552,6 +575,7 @@ impl Connection {
             }
         };
 
+        trace("response.body");
         let framing = framing(&head.headers)?;
         let bodiless = request.method == Method::HEAD
             || head.status == StatusCode::NO_CONTENT
