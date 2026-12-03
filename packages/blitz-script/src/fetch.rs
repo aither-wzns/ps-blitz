@@ -58,6 +58,17 @@ pub trait ScriptFetcher: 'static {
         Ok(source)
     }
 
+    /// Prepare an owned module dependency fetch with the same document policy,
+    /// limits and timeout as `fetch_for_document`. Dropping the future cancels
+    /// this fetch. `None` means to use the host's synchronous path.
+    fn fetch_module_source(
+        &self,
+        _url: &Url,
+        _document_url: &Url,
+    ) -> Option<ScriptFetchFuture> {
+        None
+    }
+
     /// Prepare a dynamic classic script with default fetch settings. The future
     /// owns its inputs and can run off the document owner. It must apply the
     /// same authorization and size checks as `fetch_for_document`.
