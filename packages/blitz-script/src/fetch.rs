@@ -1,12 +1,17 @@
-//! Synchronous fetching of external script sources (`<script src="...">`)
+//! Fetching external script sources (`<script src="...">`).
 
 use std::fmt;
+use std::future::Future;
 use std::io::Read;
 use std::path::PathBuf;
+use std::pin::Pin;
 
 use url::Url;
 
-pub(crate) const MAX_SCRIPT_BYTES: usize = 16 * 1024 * 1024;
+pub const MAX_SCRIPT_BYTES: usize = 16 * 1024 * 1024;
+
+pub type ScriptFetchFuture =
+    Pin<Box<dyn Future<Output = Result<String, FetchError>> + Send + 'static>>;
 
 #[derive(Debug)]
 pub enum FetchError {
@@ -29,14 +34,10 @@ impl fmt::Display for FetchError {
 
 impl std::error::Error for FetchError {}
 
-/// Trait for synchronously fetching external script sources.
+/// Host-authorized fetching of external script sources.
 ///
-/// Scripts are fetched synchronously because the HTML spec requires classic
-/// scripts to execute in document order, blocking parsing. Implementations
-/// should provide [`Self::fetch`]. The default [`Self::fetch_for_document`]
-/// applies file-URL authorization and the source-size limit before returning
-/// source text. An override of `fetch_for_document` is responsible for
-/// preserving those checks (and any additional policy required by its host).
+/// The default [`Self::fetch_for_document`] applies file URL authorization and
+/// the source-size limit. Overrides must preserve these checks and host policy.
 pub trait ScriptFetcher: 'static {
     fn fetch(&self, url: &Url) -> Result<String, FetchError>;
 
@@ -55,6 +56,18 @@ pub trait ScriptFetcher: 'static {
             )));
         }
         Ok(source)
+    }
+
+    /// Prepare a dynamic classic script with default fetch settings. The future
+    /// owns its inputs and can run off the document owner. It must apply the
+    /// same authorization and size checks as `fetch_for_document`.
+    /// `None` means this URL uses the host's synchronous path.
+    fn fetch_dynamic_classic(
+        &self,
+        _url: &Url,
+        _document_url: Option<&Url>,
+    ) -> Option<ScriptFetchFuture> {
+        None
     }
 }
 

@@ -33,7 +33,7 @@ pub use application_document::{
 pub use debug_control::{DebugController, DebugDocument};
 pub use diagnostics::{DiagnosticBatch, DiagnosticEntry, DiagnosticStreamBatch};
 pub use document_scripts::{ScriptKind, external_script_urls};
-pub use fetch::{DefaultScriptFetcher, FetchError, ScriptFetcher};
+pub use fetch::{DefaultScriptFetcher, FetchError, MAX_SCRIPT_BYTES, ScriptFetchFuture, ScriptFetcher};
 pub use native_document::{
     BoundScriptDocument, DocumentHostExtension, DocumentPollHook, NativeDocumentRuntime,
     TypedNativeGuest,
